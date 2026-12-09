@@ -2,14 +2,14 @@
 title: "Privacy"
 layout: "default"
 description: "Plain-language privacy scope for this static website and its linked products."
-date: "2026-10-04"
+date: "2026-12-09"
 ---
 
 <p class="section-desc">What this website says, and what it cannot promise for linked products.</p>
 
 ## This website
 
-This is a static website published from the repository. Optional accounts, game results and the Dogfight relay run on a small server Donaven operates at `api.donavencrenshaw.com` (see [Accounts](#accounts)). The site has no third-party analytics or advertising trackers, and it loads nothing from third-party hosts. It does count visits on that same server, in a way that identifies no one (see [Visit counts](#visit-counts)).
+This is a static website published from the repository. Optional accounts, game results and the Dogfight relay run on a small server Donaven operates at `api.donavencrenshaw.com` (see [Accounts](#accounts)). The site has no advertising trackers. The pages built from the repository load nothing from third-party hosts; the one exception is Cloudflare's analytics script, which Cloudflare adds as it serves each page (see [Cloudflare Web Analytics](#cloudflare-web-analytics)). The site also counts visits on that same server, in a way that identifies no one (see [Visit counts](#visit-counts)).
 
 Updates are opt-in. There is no newsletter, marketing email or email list. Optional Community voting email confirmation uses only a message you request, once an owner-configured mail provider is available (see [Community voting](#development-votes)). If you want news, the community Discord and the social accounts linked in the footer are where it goes; following either is your choice, and nothing on this site subscribes you to anything.
 
@@ -63,13 +63,22 @@ Linking Discord is optional, and every page and game works without it. It lets a
 
 <h2 id="visit-counts">Visit counts</h2>
 
-To see whether anyone is reading and playing, the site counts page views. It is a plain tally kept on the same server as accounts, not a tracking service, and no outside company is involved.
+To see whether anyone is reading and playing, the site counts page views. It is a plain tally kept on the same server as accounts, not a tracking service, and no outside company is involved in it. Cloudflare's analytics, described next, is separate.
 
 - **What is counted:** for each page view, the page (its path, such as `/stardust/weekly/`, without anything after a `?` or `#`), the day, and where the visit came from. That is a `?via=` tag on the link (Donaven tags links he posts, such as `?via=reddit`) or the name of the site that sent you (just the host name, such as `reddit.com`), or "internal" when you arrive from another page of this site, or "direct" when there is nothing to go on. Each view adds one to the count for that page, day and source.
 - **What is not:** no cookies, nothing is stored in your browser, no IP address or device fingerprint is recorded with the counts, and a view is never tied to an account, whether or not you are signed in. The tally cannot tell one visitor from another or follow anyone from page to page.
 - **Switching it off:** if your browser sends Do Not Track or Global Privacy Control, the counter does not send anything at all.
 - **Who sees it:** only Donaven, as totals. The counts are not shared, sold or published.
 - **Request logs:** the server's short-lived request logs (see Logs under [Accounts](#accounts)) still note requests to it, as they do for any request, and a count is a request. Those logs are not where the counts live and are not used to build them. To stop one browser flooding the tally, the server also keeps your address in its memory for a short while; that is never written to disk or to the database, and it is gone when the server restarts.
+
+<h2 id="cloudflare-web-analytics">Cloudflare Web Analytics</h2>
+
+The site is served through Cloudflare, and Donaven has switched on Cloudflare Web Analytics for it. That makes Cloudflare an outside company involved in counting visits. Cloudflare adds a small script (`beacon.min.js`, loaded from `static.cloudflareinsights.com`) to each page as the page passes through Cloudflare. The script is not in this site's source code, and it works only because the site is served through Cloudflare.
+
+- **What it collects:** according to Cloudflare's documentation, how long the page took to load and draw, the page's address, the page you came from, and your browser, operating system and device type. Cloudflare's dashboard turns that into page views, visits, and a breakdown by country, browser, operating system and device type.
+- **What it does not do:** Cloudflare says the script sets no cookies and stores nothing in your browser, does not fingerprint visitors by IP address, browser details or anything else, and does not track people across websites. It says your IP address reaches it as part of any web request but is discarded at the nearest Cloudflare data centre and not stored.
+- **Do Not Track:** this page makes no promise that Cloudflare's script respects Do Not Track or Global Privacy Control, because Cloudflare's documentation does not say it does. Content and ad blockers commonly block it.
+- **Who sees it:** only Donaven, as totals in Cloudflare's dashboard. Cloudflare handles this data under its own privacy policy, not this page.
 
 ## underplain products
 
