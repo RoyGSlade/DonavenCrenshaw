@@ -2,7 +2,7 @@
 title: "Infinite Ages"
 layout: "default"
 description: "Infinite Ages is the separate creative branch, with the TTRPG as its current flagship."
-status: "Prototype"
+status: "Paused"
 date: "2026-07-31"
 hero_kicker: "PROTOTYPE · TTRPG FLAGSHIP · RESTRAINED DOORWAY"
 hero_title: "Infinite Ages"
@@ -42,7 +42,7 @@ hero_scene: "book"
     <div class="noir-card ages-download-card">
       <div class="ages-download-status">
         <p class="section-label">Status</p>
-        <p class="ages-status metal-text">Prototype</p>
+        <p class="ages-status metal-text">Paused</p>
       </div>
       <div class="ages-download-links">
         <a class="btn-noir" href="https://github.com/RoyGSlade/DonavenCrenshaw/releases/download/InfiniteAgesGenesis-v1/InfiniteAgesGenesis.pdf">Infinite Ages Genesis TTRPG PDF</a>
@@ -51,7 +51,7 @@ hero_scene: "book"
     </div>
     <div class="noir-card reading-text ages-limits-card">
       <p>The tabletop materials above are separate from the Kingdoms &amp; Caravans game playtest linked on this page.</p>
-      <p>The branch is currently shown as <strong>Prototype</strong>: a real TTRPG artifact exists, while the broader product and publishing system is not fully documented here. The page does not claim a complete VTT, active online service, compatibility guarantees, release cadence, or community access.</p>
+      <p>The branch is currently <strong>paused</strong> while Stardust and Focus get my time. A real TTRPG artifact exists, while the broader product and publishing system is not fully documented here. The page does not claim a complete VTT, active online service, compatibility guarantees, release cadence, or community access.</p>
       <p>The license for the TTRPG PDFs and character sheet is not stated on this page. See the <a href="../licenses/">licenses overview</a> and the artifact's accompanying source or release records before reusing them. No additional license terms are invented here.</p>
     </div>
   </section>

@@ -18,7 +18,7 @@ ogImageAlt: "The site's illustrated workspace with a glowing ring on the monitor
       <div class="about-founder-copy">
         <p class="section-label">FOUNDER</p>
         <h2>Donaven Crenshaw</h2>
-        <p>I make games and useful free software. Right now that means Stardust, a browser racer you can play with your friends, Kingdoms &amp; Caravans, a city-builder in early playtest, and BetterFingers, a local-first dictation app that started as an accessibility tool.</p>
+        <p>I make games and useful free software. Right now that means Stardust, a browser game you can play with your friends that is getting a full revamp, and <a href="focus/">Focus</a>, the planner I run all my work with, coming soon. Kingdoms &amp; Caravans and BetterFingers are on hold, not gone.</p>
         <p>My work comes in bursts, and the project history has gaps. But I keep coming back. This site shows what works, what is unfinished, and what I am working on next.</p>
         <p><a class="hero-link mono" href="projects/">EXPLORE THE PROJECTS <span aria-hidden="true">→</span></a></p>
       </div>
