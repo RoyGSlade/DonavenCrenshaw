@@ -12,6 +12,7 @@ hero_sub: "Build your ship, fly five drift circuits, and chase the weekly leader
 mission_title: "Build freedom."
 mission_sub: "Accessible tools, creative games, and useful automation. Built to give you more control over your time, creativity, and everyday life."
 ogImage: "assets/images/stardust/alpha-relay-flight.webp"
+current_state_date: "2026-12-09"
 ogImageAlt: "Stardust gameplay: the courier ship flying the Alpha Relay circuit."
 ---
 
@@ -19,7 +20,7 @@ ogImageAlt: "Stardust gameplay: the courier ship flying the Alpha Relay circuit.
   <section class="section-block" aria-labelledby="current-state">
     <div class="section-header">
       <div><h2 id="current-state" class="section-title section-label">Current state</h2><p class="section-desc">What's playable now, where the limits are, and how to join in.</p></div>
-      <time class="section-subtitle mono" datetime="2026-10-01">2026-10-01</time>
+      <time class="section-subtitle mono" datetime="2026-12-09">2026-12-09</time>
     </div>
     <div class="stat-row">
       <article class="noir-card stat-tile">
@@ -27,14 +28,14 @@ ogImageAlt: "Stardust gameplay: the courier ship flying the Alpha Relay circuit.
           <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12 4 4L19 6" /></svg>
         </span>
         <h3 class="stat-number metal-text">Shipped</h3>
-        <p>Stardust now has a four-family ship garage, custom builds in ranked runs, weekly time trials with ghosts, friend challenges and tunable controls. Five circuits and private Dogfight rooms are ready to play. BetterFingers Alpha 3 has its signed Windows installer.</p>
+        <p>PDFManager went up on the site in November. Stardust's five circuits, ship garage, custom builds in ranked runs, friend challenges and Dogfight rooms are all still playable while the new version gets built.</p>
       </article>
       <article class="noir-card stat-tile">
         <span class="icon-ring" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false"><path d="M12 4 21 20H3L12 4Z" /><path d="M12 9v5m0 3v.01" /></svg>
         </span>
-        <h3 class="stat-number metal-text">Boundary</h3>
-        <p>These are early builds. Dogfight is browser-hosted, so connection quality matters. Three-player matches are casual. Stardust leaderboard times are checked for plausibility, not verified by replay.</p>
+        <h3 class="stat-number metal-text">Coming next</h3>
+        <p>A full revamp of Stardust, racing included, is close. After that, Stardust becomes Planetfall. <a href="focus/">Focus</a>, the planner I run all of this with, is coming soon. Kingdoms &amp; Caravans is on hold for now.</p>
       </article>
       <article class="noir-card stat-tile">
         <span class="icon-ring" aria-hidden="true">
@@ -61,8 +62,8 @@ ogImageAlt: "Stardust gameplay: the courier ship flying the Alpha Relay circuit.
       <ul>
         <li><a href="games/stardust/">Fly a Stardust run</a>, then send the leaderboard to a friend who thinks they're faster.</li>
         <li><a href="kingdoms-caravans/">Try the Kingdoms &amp; Caravans playtest</a> and tell me where the city stopped making sense.</li>
-        <li><a href="projects/betterfingers/index.html">Start with BetterFingers</a> and read the alpha boundaries before installing.</li>
-        <li><a href="https://github.com/RoyGSlade/BetterFingers/issues" target="_blank" rel="noopener noreferrer">Report reproducible BetterFingers problems on GitHub</a> without attaching private transcripts or recordings.</li>
+        <li><a href="focus/">Read what Focus does</a> and tell me if it's something you'd use.</li>
+        <li><a href="https://discord.gg/qjntnnd9cD" target="_blank" rel="noopener noreferrer">Join the Discord</a> to hear first when the new Stardust is up.</li>
         <li><a href="https://github.com/RoyGSlade" target="_blank" rel="noopener noreferrer">Follow the source and the rest of the work on GitHub</a>.</li>
       </ul>
     </div>

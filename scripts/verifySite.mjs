@@ -195,14 +195,13 @@ if (!/href="[^"]*games\/stardust\/"[^>]*>PLAY STARDUST</i.test(stardustLead)) fa
 if (!/signed in[\s\S]*leaderboard/i.test(stardustLead)) failures.push('homepage Stardust lead does not say which runs count');
 const leadIndex = home.search(/home-stardust-lead/i);
 const kingdomsIndex = home.search(/class="[^"]*game-spotlight/i);
-const betterFingersIndex = home.search(/home-betterfingers-spotlight/i);
-if (!(leadIndex >= 0 && kingdomsIndex > leadIndex && (betterFingersIndex < 0 || betterFingersIndex > kingdomsIndex))) failures.push('homepage order must be Stardust, then Kingdoms & Caravans, then BetterFingers');
-if (!/UNDERPLAIN · FEATURED RELEASE/i.test(home)) failures.push('homepage no longer labels BetterFingers as underplain free software');
-if (!/home-betterfingers-spotlight/i.test(home) || !/assets\/projects\/betterfingers\/showcase\/complete-workflow\.png/i.test(home)) failures.push('homepage is missing the BetterFingers visual spotlight');
-if (!home.includes(`href="${SITE_BASE}projects/betterfingers/"`)) failures.push('homepage spotlight does not link to BetterFingers');
+const focusIndex = home.search(/home-focus-spotlight/i);
+if (!(leadIndex >= 0 && focusIndex > leadIndex && kingdomsIndex > focusIndex)) failures.push('homepage order must be Stardust, then Focus, then Kingdoms & Caravans');
+if (!home.includes(`href="${SITE_BASE}focus/"`)) failures.push('homepage spotlight does not link to Focus');
+if (/home-betterfingers-spotlight/i.test(home)) failures.push('homepage still headlines BetterFingers, which is on the backlog');
 if (!/<section\b[^>]*class="[^"]*game-spotlight[^"]*"[\s\S]*href="[^\"]*kingdoms-caravans\//i.test(home)) failures.push('homepage is missing the Kingdoms & Caravans game spotlight/link');
 // Pin the reviewed current-state snapshot; the visible date must match its metadata.
-if (!/<time\b[^>]*datetime="2026-10-01"[^>]*>2026-10-01<\/time>/i.test(home)) failures.push('homepage current-state snapshot must be dated 2026-10-01');
+if (!/<time\b[^>]*datetime="2026-12-09"[^>]*>2026-12-09<\/time>/i.test(home)) failures.push('homepage current-state snapshot must be dated 2026-12-09');
 if (/BRING ME A BUSINESS PROBLEM|Crenshaw Systems/i.test(home)) failures.push('homepage still promotes the hidden business branch');
 
 // The weekly page must read right with JavaScript off: dates, rules and the layout written at build time.

@@ -2,7 +2,7 @@
 title: "Support"
 layout: "default"
 description: "Support Donaven Crenshaw's games and free software through GitHub Sponsors or one-time Ko-fi support."
-date: "2026-09-28"
+date: "2026-12-09"
 hero_title: "Support"
 hero_sub: "Help keep the games and free software coming."
 hero_scene: "desk"
@@ -14,8 +14,8 @@ sponsor_wall: true
   <div class="section-header"><div><h2 id="what-support-pays-for" class="section-title">What your support pays for</h2></div></div>
   <div class="noir-card noir-card--lit reading-text">
     <p>Art, music and sound for the games. The new game ideas I'm trying out. And sometimes, honestly, just the Red Bull in my hand while I build.</p>
-    <p><strong>Shipped lately:</strong> <a href="stardust/">Stardust</a> with a weekly time trial, ghosts, a ship garage with real flight stats, leaderboards, friend challenges, shareable result cards and Dogfight rooms; the <a href="kingdoms-caravans/">Kingdoms &amp; Caravans</a> friend playtest; <a href="projects/betterfingers/">BetterFingers</a> Alpha 3.</p>
-    <p><strong>Next:</strong> the next Stardust weekly track, and more polish on the free software.</p>
+    <p><strong>Shipped lately:</strong> <a href="underplain/pdfmanager/">PDFManager</a>, a free PDF workbench that runs in your browser; <a href="stardust/">Stardust</a> with five circuits, a ship garage, friend challenges and Dogfight rooms.</p>
+    <p><strong>Next:</strong> a full revamp of Stardust, then <a href="focus/">Focus</a>, the planner I run all of this with.</p>
     <p><strong>The monthly goal: about $45.</strong> Roughly $40 of that is code-signing, so Windows trusts the free installers, and about $5 is the power for the old laptop that runs the hub (accounts, leaderboards and the weekly boards). Anything beyond it goes to the art, music and sound above. If it never gets there, nothing here gets paywalled.</p>
     <p>Everything stays free to play. Support never buys an advantage, a cosmetic or early access.</p>
   </div>

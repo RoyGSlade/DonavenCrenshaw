@@ -32,5 +32,6 @@
   {"source":"/games.html","target":"/infinite-ages/","owner":"donaven-crenshaw","reviewedAt":"2026-07-31","status":"published"},
   {"source":"/productivity.html","target":"/underplain/","owner":"donaven-crenshaw","reviewedAt":"2026-07-31","status":"published"},
   {"source":"/roadmap.html","target":"/build-log/","owner":"donaven-crenshaw","reviewedAt":"2026-07-31","status":"published"},
-  {"source":"/support.html","target":"/support/","owner":"donaven-crenshaw","reviewedAt":"2026-07-31","status":"published"}
+  {"source":"/support.html","target":"/support/","owner":"donaven-crenshaw","reviewedAt":"2026-07-31","status":"published"},
+  {"source":"/stardust/planetfall/","target":"/stardust/","owner":"donaven-crenshaw","reviewedAt":"2026-12-09","status":"published"}
 ]

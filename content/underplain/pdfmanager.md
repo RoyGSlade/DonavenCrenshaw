@@ -2,7 +2,7 @@
 title: "PDFManager"
 layout: "default"
 description: "A local PDF workbench from underplain for editing PDFs, checking saved copies, and exporting tables."
-status: "Prototype"
+status: "Paused"
 date: "2026-11-27"
 hero_title: "PDFManager"
 hero_sub: "Fill, sign, and organize PDFs in your browser. Keep your original and save a checked copy."
@@ -12,6 +12,8 @@ hero_scene: "desk"
 <section class="noir-card lit-edge shadow-caster underplain-section">
 
 ## The workbench
+
+*It works today, but I'm not actively building on it right now. It's parked while Stardust and Focus get my time.*
 
 Open a PDF or try a generated sample. Fill supported forms, add signatures and marks, and rearrange pages. PDFManager checks the new copy before you download it. It can also pull tables from supported text PDFs and English scans for review and export to CSV or Excel.
 

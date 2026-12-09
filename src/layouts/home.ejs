@@ -8,9 +8,6 @@
     <div class="content-wrapper">
         <main id="main-content" tabindex="-1">
             <% const importedProjects = data.importedProjects || []; %>
-            <% const betterFingers = importedProjects.find((item) => item.id === 'betterfingers'); %>
-            <% const betterFingersImage = betterFingers && betterFingers.showcase && betterFingers.showcase.slides[0] && betterFingers.showcase.slides[0].media[0]; %>
-            <% const betterFingersRelease = betterFingers && betterFingers.project.links.find((link) => link.type === 'documentation'); %>
             <%
               // The mission introduces the existing game showcase. Times come from the committed hub
               // snapshot, so the homepage never waits on (or breaks with) the hub.
@@ -49,7 +46,6 @@
                         <div class="home-stardust-actions">
                             <a class="sd-cta home-stardust-play" href="<%= siteRoot %>games/stardust/">PLAY STARDUST</a>
                             <a class="btn-noir" href="<%= siteRoot %>stardust/#fastest-runs">LEADERBOARD</a>
-                            <a class="btn-noir" href="<%= siteRoot %>stardust/planetfall/">PLANETFALL PREVIEW</a>
                         </div>
                         <p class="home-stardust-rules">Nothing to install. Guests fly every circuit; only runs flown while <a href="<%= siteRoot %>account/">signed in</a> go on the leaderboard.</p>
                     </div>
@@ -68,39 +64,31 @@
                     </div>
                 </section>
             <% } else if (frontmatter.hero_title) { %><%- include('hero', { frontmatter }) %><% } %>
+            <section class="container home-focus-spotlight noir-card noir-card--lit" aria-labelledby="focus-spotlight-title">
+                <div class="home-focus-copy reading-text">
+                    <p class="section-label">COMING SOON · THE TOOL I RUN EVERYTHING WITH</p>
+                    <h2 id="focus-spotlight-title">Focus</h2>
+                    <p class="section-desc">Takes the chaos and turns it into something achievable. Dump everything in; it hands you one card to work on now, a week that fits the time you have, and a place for every idea that shows up halfway through.</p>
+                    <p><a class="btn btn-primary" href="<%= siteRoot %>focus/">SEE WHAT FOCUS DOES</a></p>
+                </div>
+            </section>
             <section class="container game-spotlight" aria-labelledby="kingdoms-caravans-spotlight-title">
                 <a class="game-spotlight-visual" href="<%= siteRoot %>kingdoms-caravans/" aria-label="Explore Kingdoms and Caravans">
                     <img src="<%= siteRoot %>assets/kingdoms-caravans/city.png" alt="Kingdoms and Caravans city preview with buildings, workers, and surrounding landscape" loading="lazy">
                 </a>
                 <div class="game-spotlight-copy">
-                    <p class="section-label">PLAYABLE NOW · EARLY GAME BUILD</p>
+                    <p class="section-label">ON HOLD · THE OLD PLAYTEST STILL WORKS</p>
                     <h2 id="kingdoms-caravans-spotlight-title">Kingdoms &amp; Caravans</h2>
-                    <p class="section-desc">Build a growing city, move logs into planks, and keep food in reserve while two raider waves approach. It is an unfinished, unsigned Windows friend playtest focused on city supply, housing, and defense.</p>
+                    <p class="section-desc">Build a growing city, move logs into planks, and keep food in reserve while two raider waves approach. It is an unfinished, unsigned Windows friend playtest focused on city supply, housing, and defense. It's on hold while I focus on Stardust and Focus, but the playtest is still here to try.</p>
                     <p class="game-spotlight-actions"><a class="btn btn-primary" href="<%= siteRoot %>kingdoms-caravans/">EXPLORE THE PLAYTEST</a> <a class="btn-noir" href="https://github.com/RoyGSlade/KingdomsAndCaravans/releases/tag/v0.3.2" rel="noopener noreferrer">RELEASE NOTES</a></p>
                 </div>
             </section>
-            <% if (betterFingers) { %>
-                <section class="container home-betterfingers-spotlight" aria-labelledby="betterfingers-spotlight-title">
-                    <a class="home-betterfingers-visual" href="<%= siteRoot %>projects/betterfingers/" aria-label="Explore BetterFingers">
-                        <% if (betterFingersImage) { %><img src="<%= siteRoot %><%= betterFingersImage.publicPath %>" alt="<%= betterFingersImage.alt %>" loading="eager" fetchpriority="high"><% } %>
-                        <span class="home-betterfingers-visual-label mono"><%= betterFingers.project.developmentLabel || 'PUBLIC ALPHA' %></span>
-                    </a>
-                    <div class="home-betterfingers-copy">
-                        <p class="section-label">UNDERPLAIN · FEATURED RELEASE</p>
-                        <h2 id="betterfingers-spotlight-title">BetterFingers</h2>
-                        <p class="home-betterfingers-lede"><%= betterFingers.project.summary %></p>
-                        <p class="home-betterfingers-proof">Speak locally. Review the result. Decide what leaves the app. Alpha 3 is available as a signed Windows installer with checksums and release evidence.</p>
-                        <div class="home-betterfingers-actions">
-                            <a class="btn btn-primary" href="<%= siteRoot %>projects/betterfingers/">EXPLORE BETTERFINGERS</a>
-                            <% if (betterFingersRelease) { %><a class="btn-noir" href="<%= betterFingersRelease.url %>" rel="noopener noreferrer">SIGNED ALPHA 3 RELEASE</a><% } %>
-                        </div>
-                    </div>
-                </section>
-            <% } %>
             <%- content %>
             <div class="container home-support-ladder"><%- include('support-ladder', { variant: 'full' }) %></div>
-            <% const featuredProjects = importedProjects.filter((item) => item.project.featured && item.id !== 'betterfingers'); %>
-            <% const latestUpdates = importedProjects.flatMap((item) => item.publishedUpdates || []).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)).slice(0, 5); %>
+            <% const featuredProjects = importedProjects.filter((item) => item.project.featured || item.id === 'betterfingers'); %>
+            <% // Only updates from the 60 days before the home page's current-state date, so old news drops off.
+               const updatesSince = new Date(new Date(`${frontmatter.current_state_date || '1970-01-01'}T00:00:00Z`).getTime() - 60 * 86400000).toISOString().slice(0, 10); %>
+            <% const latestUpdates = importedProjects.flatMap((item) => item.publishedUpdates || []).filter((update) => update.date >= updatesSince).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)).slice(0, 5); %>
             <% if (featuredProjects.length) { %>
                 <section class="container imported-home-section" aria-labelledby="imported-projects-title">
                     <div class="section-header"><div><h2 id="imported-projects-title" class="section-title section-label">MORE PROJECTS</h2><p class="section-desc">Other project-owned source packages with their current maturity visible.</p></div><a class="section-subtitle mono" href="<%= siteRoot %>projects/">ALL PROJECTS →</a></div>
