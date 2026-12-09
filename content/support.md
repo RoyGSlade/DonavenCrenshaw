@@ -7,6 +7,7 @@ hero_title: "Support"
 hero_sub: "Help keep the games and free software coming."
 hero_scene: "desk"
 discord_rules: true
+kofi_goal: true
 sponsor_wall: true
 ---
 

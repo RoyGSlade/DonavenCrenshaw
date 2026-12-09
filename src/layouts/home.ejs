@@ -84,6 +84,7 @@
                 </div>
             </section>
             <%- content %>
+            <div class="container"><%- include('kofi-goal') %></div>
             <div class="container home-support-ladder"><%- include('support-ladder', { variant: 'full' }) %></div>
             <% const featuredProjects = importedProjects.filter((item) => item.project.featured || item.id === 'betterfingers'); %>
             <% // Only updates from the 60 days before the home page's current-state date, so old news drops off.
