@@ -123,6 +123,28 @@
                         </dl>
                     </section>
 
+                    <%# The Stardust story (scripts/account-story.js): the game's own summary of the Voyage save, from the hub's voyage slot. %>
+                    <section class="noir-card acct-card acct-story" id="story" aria-labelledby="acct-story-title" data-acct-story>
+                        <div class="acct-card-head"><h2 id="acct-story-title" class="acct-card-title mono">Story</h2><a class="acct-link mono" href="games/stardust/">Play →</a></div>
+                        <dl class="acct-story-grid" data-acct-story-rows hidden></dl>
+                        <p class="acct-empty" data-acct-story-empty>No story yet. Play Stardust signed in and your chapter, crew and ship show here.</p>
+                    </section>
+
+                    <section class="noir-card noir-card--lit acct-card acct-ach" id="achievements" aria-labelledby="acct-ach-title" data-acct-ach>
+                        <div class="acct-card-head"><h2 id="acct-ach-title" class="acct-card-title mono">Achievements</h2><span class="acct-ach-count mono" data-acct-ach-count></span></div>
+                        <div class="acct-ach-meter" data-acct-ach-meter hidden><span data-acct-ach-fill></span></div>
+                        <ul class="acct-ach-grid" data-acct-ach-grid></ul>
+                        <p class="acct-empty" data-acct-ach-empty>Story achievements show here once you play Stardust signed in. Each one earns a title for your pilot card.</p>
+                    </section>
+
+                    <section class="noir-card acct-card acct-events" id="events" aria-labelledby="acct-events-title" data-acct-events>
+                        <div class="acct-card-head"><h2 id="acct-events-title" class="acct-card-title mono">Events</h2></div>
+                        <div class="acct-events-empty">
+                            <svg class="acct-events-cup" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8h18v8a9 9 0 0 1-18 0zM15 11H9v3a6 6 0 0 0 6 6M33 11h6v3a6 6 0 0 1-6 6M24 25v8M17 40h14M19 33h10v7H19z"/></svg>
+                            <p data-acct-events-empty>Tournaments aren’t running yet. When the first one opens, your placings show here.</p>
+                        </div>
+                    </section>
+
                     <%# Avatar, title and profile visibility: how the pilot shows up on boards, comments and /u/. %>
                     <section class="noir-card noir-card--lit acct-card acct-pilot" id="pilot-card" aria-labelledby="acct-pilot-title">
                         <div class="acct-card-head"><h2 id="acct-pilot-title" class="acct-card-title mono">Pilot card</h2></div>

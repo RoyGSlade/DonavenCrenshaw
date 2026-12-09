@@ -21,7 +21,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || PLAYWRIGHT);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
-const OUT = path.join(ROOT, 'docs', 'stardust', 'evidence', 'weekly');
+const OUT = process.env.QA_OUT ? path.resolve(process.env.QA_OUT) : path.join(ROOT, 'docs', 'stardust', 'evidence', 'weekly');
 const PORT = Number(process.env.QA_PORT) || 4310;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
@@ -134,11 +134,34 @@ const COMMENTS = [
 
 const json = (status, data) => ({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Credentials': 'true' }, body: JSON.stringify(data) });
 
+// The Voyage save's summary, shaped like the game's voyage/accountCard.js (version 1): three achievements earned,
+// a locked one, and the secret one still a secret.
+const VOYAGE = { slot: 'voyage', version: 4, updatedAt: '2026-12-09T20:00:00Z', data: { money: 3420, summary: {
+    v: 1,
+    chapter: { n: 4, of: 6, title: 'The Eighth Gunner', finished: false },
+    crew: { staying: 3, of: 3, names: ['Nessa', 'Pip', 'Reck'], lost: 0, decided: true },
+    credits: 3420,
+    ship: { state: 'running', words: 'Running, 3,500 cr owed' },
+    achievements: [
+        ['third-shift', 'Third Shift', 'Finish the mop job.', Date.UTC(2026, 11, 8, 18)],
+        ['forklift-certified', 'Forklift Certified', 'Stow the whole hold.', Date.UTC(2026, 11, 8, 19)],
+        ['ghost-in-the-vents', 'Ghost in the Vents', 'Clear the raid without being seen.', null],
+        ['not-with-a-mop', 'Not With a Mop', 'Win the raid fight.', Date.UTC(2026, 11, 9, 2)],
+        ['nobody-left-behind', 'Nobody Left Behind', 'Save the gunner.', null],
+        ['full-crew', 'Full Crew', 'Everyone stays.', null],
+        ['she-runs', 'She Runs', 'Light the reactor.', null],
+        ['debt-free', 'Debt Free', 'Pay off the 5,000 cr hangar bill.', null],
+        ['bot-brawler', 'Bot Brawler', 'Win a duel.', null]
+    ].map(([id, name, line, at]) => ({ id, name, line, secret: false, at })).concat([{ id: 'seal-breaker', name: null, line: null, secret: true, at: null }])
+} } };
+let noStory = false; // the account-no-story shot: a pilot who never played the story signed in
+
 function hubAnswer(method, url) {
     const p = url.pathname.replace(/^\/api/, '');
     const q = url.searchParams;
     if (method === 'OPTIONS') return { status: 204, headers: { 'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE', 'Access-Control-Allow-Headers': 'Content-Type' }, body: '' };
     if (p === '/users/session') return json(200, { user: ME });
+    if (p === '/games/stardust/saves/voyage') return noStory ? json(404, { error: 'no_save' }) : json(200, VOYAGE);
     if (p === '/users/me/titles') return json(200, { active: ME.titleId, earned: EARNED });
     if (p === '/titles') return json(200, { titles: ALL_TITLES });
     if (p === '/avatars') return json(200, { presets: PRESETS });
@@ -163,14 +186,48 @@ function hubAnswer(method, url) {
     return json(404, { error: 'not_found' });
 }
 
+// --- The story cards: what the stub hub's voyage save must turn into ---------------------------------
+
+async function checkStory(page, mode) {
+    const got = await page.evaluate(() => ({
+        rows: [...document.querySelectorAll('[data-acct-story-rows] .acct-story-row')].map((r) => [r.querySelector('dt').textContent, r.querySelector('dd').textContent]),
+        storyEmpty: !document.querySelector('[data-acct-story-empty]').hidden,
+        tiles: [...document.querySelectorAll('.acct-ach-tile')].map((t) => [t.dataset.achievement, t.className.replace('acct-ach-tile ', ''), t.querySelector('.acct-ach-name').textContent, t.querySelector('.acct-ach-date')?.textContent || '']),
+        count: document.querySelector('[data-acct-ach-count]').textContent,
+        achEmpty: !document.querySelector('[data-acct-ach-empty]').hidden,
+        events: document.querySelector('[data-acct-events-empty]')?.textContent || ''
+    }));
+    const out = [];
+    const want = (ok, what) => { if (!ok) out.push(what); };
+    want(/Tournaments aren’t running yet/.test(got.events), `events empty state: ${got.events}`);
+    if (mode === 'story') {
+        want(JSON.stringify(got.rows) === JSON.stringify([['Chapter', 'Chapter 4 of 6'], ['Crew kept', '3 of 3'], ['Credits', '3,420 cr'], ['Ship', 'Running, 3,500 cr owed']]), `story rows: ${JSON.stringify(got.rows)}`);
+        want(!got.storyEmpty && !got.achEmpty, 'no empty states with a story');
+        want(got.count === '3 of 10', `count: ${got.count}`);
+        want(got.tiles.length === 10, `ten tiles: ${got.tiles.length}`);
+        want(got.tiles.slice(0, 3).every((t) => t[1] === 'is-earned' && /^Earned [A-Z][a-z]{2} \d{1,2}, 2026$/.test(t[3])), `earned first, with dates: ${JSON.stringify(got.tiles.slice(0, 3))}`);
+        want(got.tiles.filter((t) => t[1] === 'is-locked').length === 6, 'six locked silhouettes');
+        const secret = got.tiles.find((t) => t[0] === 'seal-breaker');
+        want(secret && secret[1] === 'is-secret' && secret[2] === '???', `the secret is ???: ${JSON.stringify(secret)}`);
+    } else {
+        want(got.storyEmpty && got.rows.length === 0, 'story empty state');
+        want(got.achEmpty && got.tiles.length === 0 && got.count === '', 'achievements empty state');
+    }
+    return out;
+}
+
 // --- Shots --------------------------------------------------------------------------------
 
-const VIEWPORTS = { desktop: { width: 1366, height: 900 }, mobile: { width: 390, height: 844 } };
+// QA_SIZES=375x812,1280x720 shoots other sizes (named by width); the default is the two below.
+const VIEWPORTS = process.env.QA_SIZES
+    ? Object.fromEntries(process.env.QA_SIZES.split(',').map((s) => s.split('x').map(Number)).map(([width, height]) => [String(width), { width, height }]))
+    : { desktop: { width: 1366, height: 900 }, mobile: { width: 390, height: 844 } };
 const UPCOMING = Date.parse('2026-09-29T11:42:10-07:00');
 const LIVE = Date.parse('2026-10-01T09:30:05-07:00');
 
 const SHOTS = [
-    { name: 'account', path: '/account/', full: true, parts: [['account-pilot-card', '#pilot-card']] },
+    { name: 'account', path: '/account/', full: true, parts: [['account-pilot-card', '#pilot-card'], ['account-story', '#story'], ['account-achievements', '#achievements'], ['account-events', '#events']], check: 'story' },
+    { name: 'account-no-story', path: '/account/', full: false, noStory: true, expect404: true, parts: [['account-story-empty', '#story'], ['account-achievements-empty', '#achievements']], check: 'no-story' },
     { name: 'profile-public', path: '/u/?name=nova_pilot', full: true },
     { name: 'profile-private', path: '/u/?name=vega', full: true },
     { name: 'profile-staff', path: '/u/?name=Roy_G_Slade', full: true },
@@ -193,6 +250,7 @@ try {
             const context = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', isMobile: vpName === 'mobile', hasTouch: vpName === 'mobile' });
             if (shot.now) await context.addInitScript((now) => { window.__SD_NOW__ = now; }, shot.now);
             await context.route(`${HUB}/**`, (route) => route.fulfill(shot.hubDown ? json(503, { error: 'asleep' }) : hubAnswer(route.request().method(), new URL(route.request().url()))));
+            noStory = Boolean(shot.noStory);
             const page = await context.newPage();
             page.on('pageerror', (error) => problems.push(`${shot.name}/${vpName}: page error ${error.message}`));
             // A 404 from the hub is the point of the missing-profile shot, and a 503 of the asleep one.
@@ -200,6 +258,7 @@ try {
             page.on('requestfailed', (req) => { if (!/favicon|\.mp3|\.ogg/.test(req.url())) problems.push(`${shot.name}/${vpName}: request failed ${req.url()}`); });
             await page.goto(`${ORIGIN}${shot.path}`, { waitUntil: 'networkidle' });
             await page.waitForTimeout(700);
+            if (shot.check) for (const p of await checkStory(page, shot.check)) problems.push(`${shot.name}/${vpName}: ${p}`);
             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
             if (overflow > 1) problems.push(`${shot.name}/${vpName}: page scrolls sideways by ${overflow}px`);
             const file = path.join(OUT, `${shot.name}-${vpName}.png`);
