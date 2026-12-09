@@ -4,7 +4,8 @@
 // approved givers only (locked sections only once a printer is claimed).
 //
 // The device credential is an HttpOnly cookie on the hub's host; this script
-// never sees it. Everything from the hub is written with textContent, never
+// never sees it. Someone signed in to their hub account is known by the account
+// instead (the hub's session cookie), so their approval follows them to every device. Everything from the hub is written with textContent, never
 // as HTML.
 
 import { OFFLINE_TEXT, readList, itemState, STATE_LABEL, isClosed, closesText, joinProblem, claimProblem } from './christmas-state.js';
@@ -61,8 +62,10 @@ function run(page) {
         status.dataset.kind = kind;
     }
 
-    function show(next, name) {
+    function show(next, name, { account = false } = {}) {
         for (const view of views) view.hidden = view.dataset.xmOnly !== next;
+        $('[data-xm-pending-device]').hidden = account;
+        $('[data-xm-pending-account]').hidden = !account;
         for (const slot of page.querySelectorAll('[data-xm-name]')) slot.textContent = name || '';
         page.dataset.view = next;
         $('[data-xm-shell-lede]').hidden = next === 'approved';
@@ -249,6 +252,21 @@ function run(page) {
         say(joinProblem(res), 'error');
     });
 
+    // Signed in: one press, the hub takes the name and email from the account.
+    const askAccount = $('[data-xm-ask-account]');
+    askAccount.addEventListener('click', async () => {
+        if (busy) return;
+        busy = true;
+        askAccount.disabled = true;
+        say('Sending…');
+        const res = await hub('/join', { method: 'POST', body: {} });
+        busy = false;
+        askAccount.disabled = false;
+        if (res.ok) { say(''); await start(); return; }
+        if (res.offline) show('offline');
+        say(joinProblem(res), 'error');
+    });
+
     $('[data-xm-retry]').addEventListener('click', () => start());
 
     // --- Start --------------------------------------------------------------------
@@ -262,9 +280,11 @@ function run(page) {
         if (!res.ok) { show('offline'); return; }
         const name = typeof res.data?.name === 'string' ? res.data.name : '';
         const state = res.data?.status;
-        if (state === 'approved') { show('approved', name); await loadList(); }
-        else if (state === 'pending') show('pending', name);
-        else if (state === 'denied') show('denied', name);
+        const account = res.data?.account === true;
+        if (state === 'approved') { show('approved', name, { account }); await loadList(); }
+        else if (state === 'pending') show('pending', name, { account });
+        else if (state === 'denied') show('denied', name, { account });
+        else if (state === 'none' && account) show('account', name, { account });
         else show('guest');
     }
 

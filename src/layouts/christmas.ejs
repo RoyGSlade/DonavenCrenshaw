@@ -28,12 +28,20 @@
                             <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
                             <button class="btn-noir btn-noir--solid" type="submit">Ask to join</button>
                         </form>
-                        <p class="xm-fine">Joining saves your name and email, and a cookie on this device, on Donaven's own server (api.donavencrenshaw.com). Nothing is emailed to you. A new device needs a new request.</p>
+                        <p class="xm-fine">Joining saves your name and email, and a cookie on this device, on Donaven's own server (api.donavencrenshaw.com). Nothing is emailed to you. Without an account, a new device needs a new request.</p>
+                        <p class="xm-fine" data-xm-signin>Have an account on this site? <a href="<%= siteRoot %>account/?next=<%= encodeURIComponent(siteRoot + 'christmas/') %>" data-xm-signin-link>Sign in</a> instead, and once Donaven approves you the list is there on every device you sign in on.</p>
+                    </div>
+
+                    <div class="xm-view" data-xm-only="account" hidden>
+                        <h3 class="xm-ask">Want to get something, <span data-xm-name></span>?</h3>
+                        <p>You are signed in, so there is nothing to fill in. Ask once, Donaven approves you, and the list shows here on any device where you are signed in.</p>
+                        <button class="btn-noir btn-noir--solid" type="button" data-xm-ask-account>Ask to join</button>
                     </div>
 
                     <div class="xm-view" data-xm-only="pending" hidden>
                         <h3 class="xm-ask">Thanks, <span data-xm-name></span></h3>
-                        <p>Donaven will approve you soon. Check back on this device; the list will show here once he has.</p>
+                        <p data-xm-pending-device>Donaven will approve you soon. Check back on this device; the list will show here once he has.</p>
+                        <p data-xm-pending-account hidden>Donaven will approve you soon. The list will show here, on any device where you are signed in, once he has.</p>
                     </div>
 
                     <div class="xm-view" data-xm-only="denied" hidden>
