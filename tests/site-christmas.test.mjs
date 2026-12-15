@@ -118,7 +118,10 @@ test('the page is a shell: intro, join form and states, with no list data', () =
     });
     assert.match(html, /Ask to join to see it\./);
     assert.match(html, /data-xm-form/);
-    for (const state of ['guest', 'pending', 'approved', 'offline']) assert.match(html, new RegExp(`data-xm-only="${state}"`));
+    for (const state of ['guest', 'account', 'pending', 'approved', 'offline']) assert.match(html, new RegExp(`data-xm-only="${state}"`));
+    // A signed-in account asks with one button and comes back here after signing in.
+    assert.match(html, /data-xm-ask-account/);
+    assert.match(html, /href="\/account\/\?next=%2Fchristmas%2F"/);
     assert.match(html, /The list is offline right now; try again later\./);
     assert.ok(!/data-item-id|data-section-id|\$\d|RTX|waist/.test(html));
 });

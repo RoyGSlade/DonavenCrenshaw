@@ -20,6 +20,7 @@ import { createPilotUi } from './pilot-ui.js';
 import { paintShip, shipThumb } from './ship-ui.js';
 import { familyName } from './ship-info.js';
 import { emailConfirmationToken, createEmailVerificationUi } from './email-verification.js';
+import { readSummary, achievementTiles, achievementCount, storyRows, STORY_EMPTY, STORY_OFFLINE } from './account-story.js';
 
 let verificationToken = emailConfirmationToken(location, history);
 
@@ -156,6 +157,7 @@ function runAccountPage(root, first) {
         fillMember();
         show('member');
         loadStardust();
+        loadStory();
         loadDogfight();
         loadFriends();
         loadChallenges();
@@ -680,6 +682,69 @@ function runAccountPage(root, first) {
             if (!fastest || bests[id].timeMs < fastest.timeMs) fastest = { ...bests[id], name };
         }
         stat('circuit', fastest ? clock(fastest.timeMs) : '—', fastest ? `${fastest.name} · #${fastest.rank}` : 'Any single circuit');
+    }
+
+    // The Stardust story: the Story card and the Achievements grid, from the game's summary in the hub's voyage
+    // save slot (scripts/account-story.js). A 404 is a pilot who has not played the story signed in yet.
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function badge(tile) {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 48 48');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('class', 'acct-ach-badge');
+        const hex = document.createElementNS(SVG_NS, 'polygon');
+        hex.setAttribute('points', '24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5');
+        hex.setAttribute('class', 'acct-ach-hex');
+        svg.append(hex);
+        if (tile.glyph) {
+            const g = document.createElementNS(SVG_NS, 'path');
+            g.setAttribute('d', tile.glyph);
+            g.setAttribute('transform', 'translate(10 10) scale(1.17)');
+            g.setAttribute('class', 'acct-ach-glyph');
+            svg.append(g);
+        } else {
+            const q = document.createElementNS(SVG_NS, 'text');
+            q.setAttribute('x', '24'); q.setAttribute('y', '31'); q.setAttribute('text-anchor', 'middle');
+            q.setAttribute('class', 'acct-ach-q');
+            q.textContent = '?';
+            svg.append(q);
+        }
+        return svg;
+    }
+    function paintStory(summary, problem) {
+        const rows = $('[data-acct-story-rows]');
+        const storyEmpty = $('[data-acct-story-empty]');
+        rows.hidden = !summary;
+        storyEmpty.hidden = Boolean(summary);
+        storyEmpty.textContent = problem ? STORY_OFFLINE : STORY_EMPTY;
+        rows.replaceChildren(...(summary ? storyRows(summary) : []).map(([label, value, sub]) => {
+            const item = el('div', 'acct-story-row');
+            item.append(el('dt', 'mono', label), el('dd', '', value));
+            if (sub) item.append(el('p', 'acct-story-sub', sub));
+            return item;
+        }));
+        const tiles = summary ? achievementTiles(summary) : [];
+        const { earned, total } = summary ? achievementCount(summary) : { earned: 0, total: 0 };
+        $('[data-acct-ach-count]').textContent = total ? `${earned} of ${total}` : '';
+        $('[data-acct-ach-meter]').hidden = !total;
+        $('[data-acct-ach-fill]').style.width = total ? `${Math.round((earned / total) * 100)}%` : '0';
+        $('[data-acct-ach-empty]').hidden = tiles.length > 0;
+        $('[data-acct-ach-grid]').replaceChildren(...tiles.map((tile, i) => {
+            const li = el('li', `acct-ach-tile is-${tile.state}`);
+            li.dataset.achievement = tile.id;
+            li.style.setProperty('--i', String(i));
+            const copy = el('div', 'acct-ach-copy');
+            copy.append(el('b', 'acct-ach-name', tile.name), el('span', 'acct-ach-line', tile.line));
+            if (tile.date) copy.append(el('span', 'acct-ach-date mono', `Earned ${tile.date}`));
+            else if (tile.state === 'locked') copy.append(el('span', 'acct-ach-date mono', 'Locked'));
+            li.append(badge(tile), copy);
+            return li;
+        }));
+    }
+    async function loadStory() {
+        const res = await api.voyageSave();
+        if (res.signedOut) return;
+        paintStory(res.ok ? readSummary(res.data) : null, !res.ok && res.status !== 404);
     }
 
     async function loadDogfight() {

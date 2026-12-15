@@ -1,7 +1,7 @@
 ---
 title: "Stardust: the introduction, free in your browser"
 layout: "stardust"
-description: "Stardust: the introduction, free in your browser. Start as the janitor aboard the freighter Tin Duchess and play the opening until you earn your own ship. A bigger build follows in January."
+description: "Stardust: the introduction, free in your browser. Start as the janitor aboard the freighter Tin Duchess and play the opening until you earn your own ship."
 branch: "stardust"
 skin: "stardust"
 page_kind: "game-browser"
@@ -12,7 +12,7 @@ ogImage: "assets/images/social/stardust-card.png"
   <p class="sd-eyebrow">Play in your browser · Free · The introduction</p>
   <h1 class="sd-title">Stardust</h1>
   <p class="sd-tagline">Get out of the cockpit.</p>
-  <p class="sd-lede">You start as the janitor aboard the Tin Duchess, a freighter one bad day from scrap. Fix what's broken with your own hands, live through the raid, and play the opening until you earn a ship of your own and land in the hangar. That's the introduction. A bigger build follows in January.</p>
+  <p class="sd-lede">You start as the janitor aboard the Tin Duchess, a freighter one bad day from scrap. Fix what's broken with your own hands, live through the raid, and play the opening until you earn a ship of your own and land in the hangar. That's the introduction.</p>
   <div class="sd-actions">
     <a class="sd-cta" href="games/stardust/" data-sd-play>Play the introduction <span aria-hidden="true">→</span></a>
     <a class="sd-text-link" href="#whats-in-it">What's in it ↓</a>
@@ -33,7 +33,7 @@ ogImage: "assets/images/social/stardust-card.png"
   <div>
     <p class="sd-next-preview-kicker">The introduction · what's in it</p>
     <h2 id="sd-next-preview-title">A mop, a rifle and a very long week.</h2>
-    <p>The introduction is the start of the new Stardust: your shifts aboard the Tin Duchess, the raid, and the day you get your own ship. It ends in the hangar, with more to come in a bigger build in January. Playing together aboard one ship comes later. It's an early build, so expect rough edges, and tell me where it broke on the comment card at the end. If you liked it, the Ko-fi link below keeps it going.</p>
+    <p>The introduction is the start of the new Stardust: your shifts aboard the Tin Duchess, the raid, and the day you get your own ship. It ends in the hangar, with more to come. Playing together aboard one ship comes later. It's an early build, so expect rough edges, and tell me where it broke on the comment card at the end. If you liked it, the Ko-fi link below keeps it going.</p>
     <a href="stardust/next/">Watch one minute of it →</a>
   </div>
 </section>
@@ -51,16 +51,6 @@ ogImage: "assets/images/social/stardust-card.png"
   <p class="sd-copy">Finish the full network, send a challenge link, and let a friend chase your time. Switch the full-network board between everyone and your friends, or jump straight to your own result. Runs can show the ship and controls used, so you can see what another pilot flew.</p>
   <p class="sd-copy">On the weekly track, race ghosts of your best run on this browser and the leaderboard's number one. Ghosts wear their pilot's ship design. Your account also lets you choose which sections of your pilot profile to show, including your ship.</p>
   <div class="sd-actions"><a class="sd-text-link" href="#fastest-runs">Find a time to chase ↓</a><a class="sd-text-link" href="account/">Your pilot account →</a></div>
-</section>
-
-<section class="sd-planetfall-preview" aria-labelledby="sd-planetfall-preview-title">
-  <a class="sd-planetfall-preview-image" href="stardust/planetfall/"><img src="assets/Images/planetfall/wreck-clearing.png" width="1600" height="900" loading="lazy" decoding="async" alt="A wrecked frigate in the first Planetfall clearing, surrounded by smoke, trees and a pond."></a>
-  <div>
-    <p class="sd-planetfall-preview-kicker">Coming from Stardust · Early build</p>
-    <h2 id="sd-planetfall-preview-title">Planetfall</h2>
-    <p>The race has a destination. The top three pilots in the Week 1 time trial earn early access to Stardust: Planetfall. See real screenshots from the opening flight and crash site.</p>
-    <a href="stardust/planetfall/">See the Planetfall preview →</a>
-  </div>
 </section>
 
 <!-- sd-leaderboard -->

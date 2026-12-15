@@ -8,10 +8,11 @@ page_kind: "underplain-home"
 lead_game: "stardust"
 hero_kicker: "FREE BROWSER GAME · THE INTRODUCTION"
 hero_title: "Get out of the cockpit in Stardust."
-hero_sub: "Start as the janitor aboard the Tin Duchess and play the opening until you earn your own ship. A bigger build follows in January. The five race circuits and their leaderboards are still here."
+hero_sub: "Start as the janitor aboard the Tin Duchess and play the opening until you earn your own ship. The five race circuits and their leaderboards are still here."
 mission_title: "Build freedom."
 mission_sub: "Accessible tools, creative games, and useful automation. Built to give you more control over your time, creativity, and everyday life."
 ogImage: "assets/images/social/dc-raven-card.jpg"
+current_state_date: "2026-12-19"
 ogImageAlt: "Donaven Crenshaw's DC raven logo: an ink raven with spread wings under the letters DC."
 ---
 
@@ -19,7 +20,7 @@ ogImageAlt: "Donaven Crenshaw's DC raven logo: an ink raven with spread wings un
   <section class="section-block" aria-labelledby="current-state">
     <div class="section-header">
       <div><h2 id="current-state" class="section-title section-label">Current state</h2><p class="section-desc">What's playable now, where the limits are, and how to join in.</p></div>
-      <time class="section-subtitle mono" datetime="2026-11-30">2026-11-30</time>
+      <time class="section-subtitle mono" datetime="2026-12-19">2026-12-19</time>
     </div>
     <div class="stat-row">
       <article class="noir-card stat-tile">
@@ -27,14 +28,14 @@ ogImageAlt: "Donaven Crenshaw's DC raven logo: an ink raven with spread wings un
           <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12 4 4L19 6" /></svg>
         </span>
         <h3 class="stat-number metal-text">Shipped</h3>
-        <p>Stardust: the introduction is out. Play the Tin Duchess opening, from your first shift as the janitor to landing your own ship in the hangar. A bigger build follows in January. The five circuits, ghosts and leaderboards carry over. BetterFingers Alpha 3 has its signed Windows installer.</p>
+        <p>Stardust: the introduction is out. Play the Tin Duchess opening, from your first shift as the janitor to landing your own ship in the hangar. The five circuits, ghosts and leaderboards carry over. PDFManager went up on the site in November.</p>
       </article>
       <article class="noir-card stat-tile">
         <span class="icon-ring" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false"><path d="M12 4 21 20H3L12 4Z" /><path d="M12 9v5m0 3v.01" /></svg>
         </span>
-        <h3 class="stat-number metal-text">Boundary</h3>
-        <p>These are early builds. The Stardust introduction ends when you reach the hangar, and multiplayer is ghosts and leaderboards for now. Leaderboard times are checked for plausibility, not verified by replay.</p>
+        <h3 class="stat-number metal-text">Coming next</h3>
+        <p>More of Stardust after the introduction, and after that, Stardust becomes Planetfall. Playing together comes later. <a href="focus/">Focus</a>, the planner I run all of this with, is coming soon. Kingdoms &amp; Caravans is on hold for now.</p>
       </article>
       <article class="noir-card stat-tile">
         <span class="icon-ring" aria-hidden="true">
@@ -61,8 +62,8 @@ ogImageAlt: "Donaven Crenshaw's DC raven logo: an ink raven with spread wings un
       <ul>
         <li><a href="games/stardust/">Play the Stardust introduction</a> and tell me on its comment card where it broke or stopped making sense.</li>
         <li><a href="kingdoms-caravans/">Try the Kingdoms &amp; Caravans playtest</a> and tell me where the city stopped making sense.</li>
-        <li><a href="projects/betterfingers/index.html">Start with BetterFingers</a> and read the alpha boundaries before installing.</li>
-        <li><a href="https://github.com/RoyGSlade/BetterFingers/issues" target="_blank" rel="noopener noreferrer">Report reproducible BetterFingers problems on GitHub</a> without attaching private transcripts or recordings.</li>
+        <li><a href="focus/">Read what Focus does</a> and tell me if it's something you'd use.</li>
+        <li><a href="https://discord.gg/qjntnnd9cD" target="_blank" rel="noopener noreferrer">Join the Discord</a> to talk Stardust and hear about updates.</li>
         <li><a href="https://github.com/RoyGSlade" target="_blank" rel="noopener noreferrer">Follow the source and the rest of the work on GitHub</a>.</li>
       </ul>
     </div>

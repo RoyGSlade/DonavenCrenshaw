@@ -9,6 +9,7 @@ import { releaseText, isCustomTrackLive } from '../projects/Space-Shooter/system
 import { checkTrack } from '../projects/Space-Shooter/engine/trackChecks.js';
 import { currentWeekly, weeklyById, weeklyStatus, weeklyGameUrl, weeklyPreviewSvg } from '../projects/Space-Shooter/systems/weekly.js';
 import { buildSponsorWall } from './sponsors.mjs';
+import { cleanKofiGoal } from './kofiGoal.mjs';
 import { loadDevlogEntries, renderDevlogHtml, injectDevlog, DEVLOG_DIRNAME } from './devlog.mjs';
 
 const ROOT_DIR = path.resolve('.');
@@ -218,7 +219,7 @@ async function initPublicDir(site) {
     await fs.writeFile(gameEntry, gameHtml.replaceAll('https://donavencrenshaw.com/games/stardust/', routeUrl(site, 'games/stardust/')));
     if (fs.existsSync(path.join(ROOT_DIR, 'scripts'))) {
         await fs.ensureDir(path.join(PUBLIC_DIR, 'scripts'));
-        for (const filename of ['script.js', 'smoke.js', 'light-engine.js', 'account.js', 'email-verification.js', 'voting.js', 'voting-carousel.js', 'visits.js', 'stardust-boards.js', 'stardust-challenge.js', 'social.js', 'share.js', 'profile.js', 'pilot-ui.js', 'stardust-weekly.js', 'pilot-profile.js', 'ship-info.js', 'ship-ui.js', 'christmas.js', 'christmas-state.js']) {
+        for (const filename of ['script.js', 'smoke.js', 'light-engine.js', 'account.js', 'account-story.js', 'email-verification.js', 'voting.js', 'voting-carousel.js', 'visits.js', 'stardust-boards.js', 'stardust-challenge.js', 'social.js', 'share.js', 'profile.js', 'pilot-ui.js', 'stardust-weekly.js', 'pilot-profile.js', 'ship-info.js', 'ship-ui.js', 'christmas.js', 'christmas-state.js']) {
             await copyIfPresent(path.join(ROOT_DIR, 'scripts', filename), path.join(PUBLIC_DIR, 'scripts', filename));
         }
     }
@@ -254,7 +255,8 @@ function validateHubSnapshot(snapshot) {
         generatedAt: typeof snapshot.generatedAt === 'string' ? snapshot.generatedAt : null,
         leaderboard: list(snapshot.stardust?.leaderboard, 'stardust.leaderboard'),
         platinum: list(snapshot.platinum10 ?? snapshot.golden100, 'platinum10').slice(0, 10),
-        features: list(snapshot.votes?.features, 'votes.features')
+        features: list(snapshot.votes?.features, 'votes.features'),
+        kofi: cleanKofiGoal(snapshot.kofi)
     };
 }
 
@@ -545,7 +547,7 @@ async function main() {
     const weekly = await weeklyData();
     console.log(`[HUB] ${HUB_URL}`);
     if (weekly) console.log(`[WEEKLY] ${weekly.id} ${weekly.title}: ${weekly.state} at build time -> ${weekly.layout}`);
-    const data = { branches, products, support, sponsorWall, updates, hubSnapshot, customTrack: customTrackData(), weekly, avatars, importedProjects, importedWarnings: projectImport.warnings };
+    const data = { branches, products, support, sponsorWall, updates, hubSnapshot, kofiGoal: hubSnapshot ? hubSnapshot.kofi : null, customTrack: customTrackData(), weekly, avatars, importedProjects, importedWarnings: projectImport.warnings };
     const devlogEntries = await loadDevlogEntries(path.join(CONTENT_DIR, DEVLOG_DIRNAME));
     data.devlogHtml = renderDevlogHtml(devlogEntries);
     console.log(`[DEVLOG] ${devlogEntries.length} entries`);

@@ -357,6 +357,8 @@ export function socialApi(hub) {
         unblock: (username) => hub(`/friends/blocks/${id(username)}`, { method: 'DELETE' }),
         game: () => hub('/games/stardust'),
         me: () => hub('/games/stardust/me'),
+        // The signed-in pilot's Voyage save (the story, its summary and achievements); 404 no_save before they play.
+        voyageSave: () => hub('/games/stardust/saves/voyage'),
         board: (board, { scope, limit = 10 } = {}) => hub(`/games/stardust/boards/${id(board)}?${scope === 'friends' ? 'scope=friends&' : ''}limit=${limit}`),
         aroundMe: (spanRows = 3) => hub(`/games/stardust/boards/full/around-me?span=${spanRows}`),
         challenge: (challengeId) => hub(`/games/stardust/challenges/${id(challengeId)}`),

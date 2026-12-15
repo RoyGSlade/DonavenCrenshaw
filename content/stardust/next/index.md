@@ -79,8 +79,8 @@ ogImageAlt: "The bridge of the Tin Duchess seen from above, lit red by a hull br
   <ul>
     <li class="is-done"><strong>Done:</strong> the six-scene opening plays from the first line to the last in the current build.</li>
     <li class="is-done"><strong>Staying:</strong> today's racing, the weekly board and Dogfight carry over unchanged.</li>
-    <li><strong>Next:</strong> fix what players hit, then a bigger build in January. Playing together aboard one ship comes later.</li>
-    <li class="is-done"><strong>Date:</strong> the introduction opened on 30 November 2026.</li>
+    <li><strong>Next:</strong> fix what players hit, then build out from the hangar. Playing together aboard one ship comes later.</li>
+    <li class="is-done"><strong>Date:</strong> the introduction opened on 19 December 2026.</li>
   </ul>
 </section>
 

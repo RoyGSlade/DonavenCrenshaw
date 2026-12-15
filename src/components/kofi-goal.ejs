@@ -1,0 +1,17 @@
+<%
+  // This month's Ko-fi total against the goal. data.kofiGoal comes from cleanKofiGoal()
+  // (scripts/kofiGoal.mjs); with no hub data there is no bar at all.
+  const kofiGoal = data && data.kofiGoal;
+  const kofiChannel = ((data && data.support && data.support.channels) || []).find((channel) => channel.id === 'ko-fi');
+  const kofiUrl = kofiChannel && /^https:\/\/\S+$/.test(kofiChannel.url || '') ? kofiChannel.url : null;
+%>
+<% if (kofiGoal) { %>
+<section class="kofi-goal noir-card noir-card--lit" aria-labelledby="kofi-goal-title">
+    <p class="mono kofi-goal-kicker">Monthly goal · <%= kofiGoal.monthLabel %></p>
+    <h2 id="kofi-goal-title" class="kofi-goal-title"><%= kofiGoal.raisedText %> of <%= kofiGoal.goalText %> on Ko-fi</h2>
+    <div class="kofi-goal-track" role="progressbar" aria-label="Ko-fi support this month" aria-valuemin="0" aria-valuemax="<%= kofiGoal.goalUSD %>" aria-valuenow="<%= Math.min(kofiGoal.raisedUSD, kofiGoal.goalUSD) %>" aria-valuetext="<%= kofiGoal.raisedText %> of <%= kofiGoal.goalText %>">
+        <span class="kofi-goal-fill" style="width: <%= kofiGoal.percent %>%"></span>
+    </div>
+    <p class="kofi-goal-note">The goal covers code-signing and the hub's power. <%= kofiGoal.percent >= 100 ? 'Covered this month. Thank you.' : 'Every bit gets it closer.' %><% if (kofiUrl) { %> <a href="<%= kofiUrl %>" target="_blank" rel="noopener noreferrer">Chip in on Ko-fi</a><% } %></p>
+</section>
+<% } %>
