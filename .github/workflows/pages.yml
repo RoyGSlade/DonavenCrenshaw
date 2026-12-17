@@ -91,7 +91,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: RoyGSlade/pdfmanager-blackline
-          ref: 932803023d8950f94a597bb5554c0149a5290fcc
+          ref: e4a1062965e2ace859b5d0c2937a654b5c720bdf
           path: project-sources/PDFManager
           persist-credentials: false
 
