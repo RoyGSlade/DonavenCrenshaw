@@ -1,7 +1,7 @@
 ---
-title: "Stardust: the introduction, free in your browser"
+title: "Stardust alpha: a free download"
 layout: "stardust"
-description: "Stardust: the introduction, free in your browser. Start as the janitor aboard the freighter Tin Duchess and play the opening until you earn your own ship."
+description: "The Stardust alpha is a free download from 1 January 2027: a city of people with their own days, paid work, races and duels, and one life. The browser racer stays free to play."
 branch: "stardust"
 skin: "stardust"
 page_kind: "game-browser"
@@ -9,33 +9,34 @@ ogImage: "assets/images/social/stardust-card.png"
 ---
 
 <header class="sd-hero">
-  <p class="sd-eyebrow">Play in your browser · Free · The introduction</p>
+  <p class="sd-eyebrow">Free download · Alpha · 1 January</p>
   <h1 class="sd-title">Stardust</h1>
-  <p class="sd-tagline">Get out of the cockpit.</p>
-  <p class="sd-lede">You start as the janitor aboard the Tin Duchess, a freighter one bad day from scrap. Fix what's broken with your own hands, live through the raid, and play the opening until you earn a ship of your own and land in the hangar. That's the introduction.</p>
+  <p class="sd-tagline">You get one life.</p>
+  <p class="sd-lede">The new Stardust is a free game you download. Walk a city full of people going about their day, take paid work, race and duel, and talk to people in your own words. When your character dies, they stay dead. Each world keeps one save, and you can start as many worlds as you like.</p>
   <div class="sd-actions">
-    <a class="sd-cta" href="games/stardust/" data-sd-play>Play the introduction <span aria-hidden="true">→</span></a>
+    <span class="sd-cta" aria-disabled="true" data-sd-download>Download opens 1 January</span>
     <a class="sd-text-link" href="#whats-in-it">What's in it ↓</a>
-    <a class="sd-text-link" href="#fastest-runs">Leaderboard ↓</a>
+    <a class="sd-text-link" href="games/stardust/" data-sd-play>Play the browser racer now →</a>
   </div>
-  <p class="sd-small">Keyboard, gamepad, or touch · Nothing to install<br>Early build. Your save stays on this device; <a href="account/">sign in</a> to keep it on your account and put your race times on the board.</p>
+  <p class="sd-small">Controller, or keyboard and mouse · Early alpha, so expect rough edges.<br>The browser racer below is still free and needs nothing installed; <a href="account/">sign in</a> to put your race times on the board.</p>
 </header>
 
 <div class="sd-facts" aria-label="Stardust at a glance">
-  <div><strong>The opening</strong><span>The Tin Duchess, first shift to your own ship</span></div>
-  <div><strong>Hands-on jobs</strong><span>Valves, hoses, a mop, a forklift and a raid</span></div>
-  <div><strong>Race your ghost</strong><span>Five circuits and their leaderboards</span></div>
-  <div><strong>Saved for you</strong><span>On this device, and on your account</span></div>
+  <div><strong>One life</strong><span>Dead is final; start a new world instead</span></div>
+  <div><strong>A living city</strong><span>People with their own days, who get hurt and mend</span></div>
+  <div><strong>Paid work</strong><span>Shifts, repairs and contracts</span></div>
+  <div><strong>Races and duels</strong><span>Plus the browser racer and its leaderboards</span></div>
 </div>
 
-<section class="sd-next-preview" id="whats-in-it" aria-labelledby="sd-next-preview-title">
-  <a class="sd-next-preview-image" href="stardust/next/"><img src="assets/video/stardust-next/poster.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The bridge of the Tin Duchess lit red by a hull breach alarm, with two boarders coming through the airlock."><span aria-hidden="true">▶ Watch · 1 min</span></a>
-  <div>
-    <p class="sd-next-preview-kicker">The introduction · what's in it</p>
-    <h2 id="sd-next-preview-title">A mop, a rifle and a very long week.</h2>
-    <p>The introduction is the start of the new Stardust: your shifts aboard the Tin Duchess, the raid, and the day you get your own ship. It ends in the hangar, with more to come. Playing together aboard one ship comes later. It's an early build, so expect rough edges, and tell me where it broke on the comment card at the end. If you liked it, the Ko-fi link below keeps it going.</p>
-    <a href="stardust/next/">Watch one minute of it →</a>
-  </div>
+<section class="sd-section" id="whats-in-it" aria-labelledby="sd-alpha-title">
+  <div class="sd-section-head"><h2 id="sd-alpha-title">What's in the alpha</h2><p class="sd-meta">Download · Free · Early build</p></div>
+  <p class="sd-copy">The alpha is the first public build of the new Stardust. It's early, so things will break. Tell me where, and if you liked it, the Ko-fi link below keeps it going. Playing together comes later.</p>
+</section>
+
+<section class="sd-section" id="browser-racer" aria-labelledby="sd-racer-title">
+  <div class="sd-section-head"><h2 id="sd-racer-title">Stardust in your browser</h2><p class="sd-meta">The original racer · Free · Nothing to install</p></div>
+  <p class="sd-copy">The original Stardust racer stays up while the alpha grows: five circuits, a ship garage, ghosts, weekly leaderboards and Dogfight rooms. Keyboard, gamepad or touch.</p>
+  <div class="sd-actions"><a class="sd-cta sd-cta--quiet" href="games/stardust/">Play the racer <span aria-hidden="true">→</span></a><a class="sd-text-link" href="#fastest-runs">Leaderboard ↓</a></div>
 </section>
 
 <section class="sd-section" id="garage" aria-labelledby="sd-garage-title">

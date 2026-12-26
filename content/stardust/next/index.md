@@ -27,7 +27,7 @@ ogImageAlt: "The bridge of the Tin Duchess seen from above, lit red by a hull br
     <a class="pf-button" href="games/stardust/">Play today's Stardust <span aria-hidden="true">→</span></a>
     <a class="pf-text-link" href="stardust/weekly/">This week's time trial</a>
   </div>
-  <p class="pf-caveat">The new game's introduction is out. Everything on this page comes from a working build, not a finished release.</p>
+  <p class="pf-caveat">This page shows an earlier direction for Stardust, recorded from a working build. The alpha goes another way.</p>
 </div>
 
 <section class="sn-quote" aria-label="A line from the game">
@@ -75,12 +75,11 @@ ogImageAlt: "The bridge of the Tin Duchess seen from above, lit red by a hull br
 </section>
 
 <section class="sn-status" aria-labelledby="sn-status-title">
-  <div><p class="pf-eyebrow">Where it stands</p><h2 id="sn-status-title">The introduction is out now.</h2></div>
+  <div><p class="pf-eyebrow">Where it stands</p><h2 id="sn-status-title">This was an earlier direction.</h2></div>
   <ul>
     <li class="is-done"><strong>Done:</strong> the six-scene opening plays from the first line to the last in the current build.</li>
     <li class="is-done"><strong>Staying:</strong> today's racing, the weekly board and Dogfight carry over unchanged.</li>
-    <li><strong>Next:</strong> fix what players hit, then build out from the hangar. Playing together aboard one ship comes later.</li>
-    <li class="is-done"><strong>Date:</strong> the introduction opened on 19 December 2026.</li>
+    <li><strong>Next:</strong> the new Stardust alpha, a free download from 1 January, replaces this story.</li>
   </ul>
 </section>
 
