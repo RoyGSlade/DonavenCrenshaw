@@ -35,11 +35,18 @@ The Pages workflow builds a pinned revision of the PDFManager repository and
 publishes its static output at `/pdfmanager/`. Update the pinned revision in
 `.github/workflows/pages.yml` when releasing a new workbench version.
 
-The Cloudflare apex records proxy the existing GitHub Pages origin. The
-**GitHub Pages apex TLS** rule validates the GitHub origin certificate for the
-apex. **PDFManager security headers** applies the launcher policy to
-`/pdfmanager` and paths under `/pdfmanager/`. Verify the response headers on
-the HTML and an asset after deployment. Keep GitHub Pages HTTPS enforcement on.
+Keep the four Cloudflare apex `A` records on **DNS only**. Proxying them makes
+GitHub's DNS check fail, so the Pages certificate cannot renew; that took the
+site down with error 526 on 2026-12-27. Leave the tunnel records (`api`,
+`focus`, `net`, `relay`, `stardust-mcp`) proxied.
+
+With the apex on DNS only, Cloudflare rules do not run for it. The Pages
+workflow therefore writes PDFManager's content policy into its HTML. Two header
+protections cannot be set that way on GitHub Pages: `frame-ancestors` and
+`X-Content-Type-Options`. Keep GitHub Pages HTTPS enforcement on.
+
+`.github/workflows/site-health.yml` checks DNS, HTTPS and certificate age daily
+and fails when a certificate has under 21 days left.
 
 ## Release check
 
