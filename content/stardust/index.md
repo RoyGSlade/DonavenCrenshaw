@@ -1,7 +1,7 @@
 ---
-title: "Stardust alpha: a free download"
+title: "Stardust: free browser space racer"
 layout: "stardust"
-description: "The Stardust alpha is a free download from 1 January 2027: a city of people with their own days, paid work, races and duels, and one life. The browser racer stays free to play."
+description: "A free browser space racing game: build your ship, fly the weekly time trial, race ghosts and climb the leaderboards. Best with a keyboard or controller."
 branch: "stardust"
 skin: "stardust"
 page_kind: "game-browser"
@@ -9,34 +9,33 @@ ogImage: "assets/images/social/stardust-card.png"
 ---
 
 <header class="sd-hero">
-  <p class="sd-eyebrow">Free download · Alpha · 1 January</p>
+  <p class="sd-eyebrow">Play in your browser · Free · Early build</p>
   <h1 class="sd-title">Stardust</h1>
-  <p class="sd-tagline">You get one life.</p>
-  <p class="sd-lede">The new Stardust is a free game you download. Walk a city full of people going about their day, take paid work, race and duel, and talk to people in your own words. When your character dies, they stay dead. Each world keeps one save, and you can start as many worlds as you like.</p>
+  <p class="sd-tagline">Your ship. Your line. Your time to beat.</p>
+  <p class="sd-lede">Build a ship in the garage, master five drift circuits, then chase the weekly leaderboard. Race your best ghost, take on the leader, and send a friend a time to beat. Momentum still carries you further than you mean it to.</p>
   <div class="sd-actions">
-    <span class="sd-cta" aria-disabled="true" data-sd-download>Download opens 1 January</span>
-    <a class="sd-text-link" href="#whats-in-it">What's in it ↓</a>
-    <a class="sd-text-link" href="games/stardust/" data-sd-play>Play the browser racer now →</a>
+    <a class="sd-cta" href="games/stardust/" data-sd-play>Play now <span aria-hidden="true">→</span></a>
+    <a class="sd-text-link" href="#fastest-runs">Leaderboard ↓</a>
+    <a class="sd-text-link" href="#garage">Explore the garage ↓</a>
   </div>
-  <p class="sd-small">Controller, or keyboard and mouse · Early alpha, so expect rough edges.<br>The browser racer below is still free and needs nothing installed; <a href="account/">sign in</a> to put your race times on the board.</p>
+  <p class="sd-small">Keyboard, gamepad, or touch · Nothing to install<br>Early build. Guests fly free; <a href="account/">signed-in pilots</a> go on the live leaderboard.</p>
 </header>
 
 <div class="sd-facts" aria-label="Stardust at a glance">
-  <div><strong>One life</strong><span>Dead is final; start a new world instead</span></div>
-  <div><strong>A living city</strong><span>People with their own days, who get hurt and mend</span></div>
-  <div><strong>Paid work</strong><span>Shifts, repairs and contracts</span></div>
-  <div><strong>Races and duels</strong><span>Plus the browser racer and its leaderboards</span></div>
+  <div><strong>Five circuits</strong><span>From Alpha Relay to Iron Veil</span></div>
+  <div><strong>Four ship families</strong><span>Parts, paint and editable designs</span></div>
+  <div><strong>Weekly time trial</strong><span>One lap, every shard, your best time</span></div>
+  <div><strong>Play with friends</strong><span>Challenge links and Dogfight rooms</span></div>
 </div>
 
-<section class="sd-section" id="whats-in-it" aria-labelledby="sd-alpha-title">
-  <div class="sd-section-head"><h2 id="sd-alpha-title">What's in the alpha</h2><p class="sd-meta">Download · Free · Early build</p></div>
-  <p class="sd-copy">The alpha is the first public build of the new Stardust. It's early, so things will break. Tell me where, and if you liked it, the Ko-fi link below keeps it going. Playing together comes later.</p>
-</section>
-
-<section class="sd-section" id="browser-racer" aria-labelledby="sd-racer-title">
-  <div class="sd-section-head"><h2 id="sd-racer-title">Stardust in your browser</h2><p class="sd-meta">The original racer · Free · Nothing to install</p></div>
-  <p class="sd-copy">The original Stardust racer stays up while the alpha grows: five circuits, a ship garage, ghosts, weekly leaderboards and Dogfight rooms. Keyboard, gamepad or touch.</p>
-  <div class="sd-actions"><a class="sd-cta sd-cta--quiet" href="games/stardust/">Play the racer <span aria-hidden="true">→</span></a><a class="sd-text-link" href="#fastest-runs">Leaderboard ↓</a></div>
+<section class="sd-next-preview" aria-labelledby="sd-next-preview-title">
+  <a class="sd-next-preview-image" href="stardust/next/"><img src="assets/video/stardust-next/poster.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The bridge of the Tin Duchess lit red by a hull breach alarm, with two boarders coming through the airlock."><span aria-hidden="true">▶ Watch · 1 min</span></a>
+  <div>
+    <p class="sd-next-preview-kicker">The next Stardust · In development</p>
+    <h2 id="sd-next-preview-title">Get out of the cockpit.</h2>
+    <p>The next version puts you on your feet aboard the freighter Tin Duchess: a mop, a rifle and a very long week. Watch one minute recorded from the current build. It is not public yet and has no date.</p>
+    <a href="stardust/next/">Watch the film →</a>
+  </div>
 </section>
 
 <section class="sd-section" id="garage" aria-labelledby="sd-garage-title">
