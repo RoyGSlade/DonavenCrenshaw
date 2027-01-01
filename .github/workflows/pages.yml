@@ -116,6 +116,13 @@ jobs:
           cp -a project-sources/PDFManager/dist-domain public/pdfmanager
           grep -qF '/pdfmanager/assets/' public/pdfmanager/index.html
 
+      - name: Add the PDFManager content policy to its page
+        run: |
+          page=public/pdfmanager/index.html
+          policy="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'"
+          sed -i "s|<head>|<head><meta http-equiv=\"Content-Security-Policy\" content=\"$policy\">|" "$page"
+          test "$(grep -cF 'http-equiv="Content-Security-Policy"' "$page")" = 1
+
       - name: Setup Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v4
