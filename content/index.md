@@ -11,9 +11,9 @@ hero_title: "Race your friends in Stardust."
 hero_sub: "Build your ship, fly five drift circuits, and chase the weekly leaderboard. Set a time and dare your friends to beat it."
 mission_title: "Build freedom."
 mission_sub: "Accessible tools, creative games, and useful automation. Built to give you more control over your time, creativity, and everyday life."
-ogImage: "assets/images/stardust/alpha-relay-flight.webp"
+ogImage: "assets/images/social/dc-raven-card.jpg"
 current_state_date: "2026-12-09"
-ogImageAlt: "Stardust gameplay: the courier ship flying the Alpha Relay circuit."
+ogImageAlt: "Donaven Crenshaw's DC raven logo: an ink raven with spread wings under the letters DC."
 ---
 
 <div class="container stack-gap-lg home-page-content">
