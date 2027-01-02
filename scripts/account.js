@@ -128,7 +128,7 @@ function runAccountPage(root, first) {
         } else {
             if (view === 'guest') paintGuestInvite();
             title.textContent = 'Your account';
-            lede.textContent = 'One account for the games and tools on this site. Save your racer times and get ready for Stardust downloads.';
+            lede.textContent = 'One account for the games and tools on this site. Save your racer times and download the Stardust alpha.';
         }
     }
 

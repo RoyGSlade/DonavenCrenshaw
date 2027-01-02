@@ -8,7 +8,7 @@ const MESSAGES = {
     account: 'Make a free account or sign in, and you’ll come straight back here for the download.',
     age: 'One question before the download: when were you born?',
     young: 'Sorry, you can’t download this one yet.',
-    soon: 'Public downloads are not open yet.',
+    soon: 'Downloads aren’t open just yet.',
     limit: 'That’s a lot of downloads for one hour. Try again a little later.',
     unavailable: 'Your account is fine, but the files can’t be reached right now. Try again in a few minutes.',
     offline: 'The sign-in server isn’t answering, so the download has to wait. It runs on a small machine at home. Try again in a few minutes.',

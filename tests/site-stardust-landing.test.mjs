@@ -43,11 +43,12 @@ test('the home page leads with the new game and does not promote the browser rac
 });
 
 test('the launch page carries the facts a player needs before downloading', () => {
-  assert.match(launch, /64-bit Linux/);
-  assert.match(launch, /Play-Friday\.tar\.gz/);
-  assert.match(launch, /\.\/play-friday --written/);
-  assert.match(launch, /9 GB/);
-  assert.doesNotMatch(launch, /StardustEthereum\.exe|Windows protected|Windows, 64-bit|optional, Windows/);
+  assert.match(launch, /64-bit Windows and Linux/);
+  assert.match(launch, /StardustEthereum\.exe/);
+  assert.match(launch, /StardustEthereum\.x86_64/);
+  assert.match(launch, /Windows protected your PC/);
+  assert.match(launch, /2\.5 GB/);
+  assert.doesNotMatch(launch, /tar\.gz|play-friday|Practice Summit 24\.sh|about 4 GB/);
   assert.match(launch, /MiniMax-Music3/);
   assert.match(launch, /ElevenLabs/);
   assert.match(launch, /maya1/);
@@ -68,30 +69,33 @@ const render = (settings = {}) => ejs.render(launchLayout, {
   components: { head: '', nav: '', footer: '' }, siteRoot: '/'
 });
 
-test('preview has no download links until a Linux release is configured', () => {
+test('download links come from the front matter and go through the hub', () => {
   const actual = render(matter(launch).data);
-  assert.match(actual, /Public downloads are not open yet/);
-  assert.doesNotMatch(actual, /data-download-name|api\/stardust\/downloads|<!-- (on|off|when|unless)/);
+  for (const system of ['windows', 'linux']) {
+    assert.match(actual, new RegExp(`data-download-name="stardust-alpha-${system}" href="https://api\\.donavencrenshaw\\.com/api/stardust/downloads/${system}"`));
+  }
+  assert.doesNotMatch(actual, /<!-- (on|off|when|unless)/);
   assert.match(actual, /three ads, all for/);
   const off = render();
-  assert.doesNotMatch(off, /Tailscale|Church of Tim|stardust\/ai/);
+  assert.doesNotMatch(off, /Tailscale|Church of Tim|stardust\/ai|api\/stardust\/downloads/);
   assert.match(off, /two ads, both for/);
-  const on = render({ download_linux: 'https://example.com/linux', ai_page: true, friend_play: true });
-  assert.match(on, /href="https:\/\/example\.com\/linux"/);
+  const on = render({ ai_page: true, friend_play: true });
   assert.match(on, /href="stardust\/ai\/#sa-voices"/);
   assert.match(on, /Tailscale/);
-  assert.doesNotMatch(on, /Public downloads are not open yet/);
   assert.throws(() => render({ download_linux: 'javascript:alert(1)' }), /https address/);
 });
 
-test('Friday includes local voice input, written replies and read-aloud', () => {
+test('the waiting message stays true on any day', () => {
+  assert.doesNotMatch(read('scripts/stardust-downloads.js').match(/soon: '([^']+)'/)[1], /today|tomorrow|january|\d/i);
+});
+
+test('every page says the voices come next, not that they are included', () => {
   for (const page of [launch, read('content/stardust/ai.md')]) {
-    for (const word of ['LFM3', 'Kokoro', 'TinyASR', 'Whisper', '--written']) assert.ok(page.includes(word), word);
-    assert.match(page, /microphone starts off/i);
-    assert.doesNotMatch(page, /None of this is in|optional, Windows|voice pack/i);
+    for (const word of ['LFM3', 'Kokoro', 'TinyASR', 'Whisper']) assert.ok(page.includes(word), word);
+    assert.match(page, /coming next/i);
   }
-  for (const page of [launch, home, read('content/stardust/racer.md'), read('content/support.md'), read('scripts/stardust-downloads.js')]) {
-    assert.doesNotMatch(page, /January 1, 2027|5 PM Pacific/i);
+  for (const page of [launch, home, read('content/stardust/ai.md'), read('content/privacy.md')]) {
+    assert.doesNotMatch(page, /includes (the engine and )?local voices|comes with all three stages|microphone starts off|--written/i);
   }
 });
 
@@ -111,7 +115,8 @@ test('the game can read its version file, and its Update button has somewhere to
   assert.match(draw(true), /looks at one small file on this site/);
   assert.doesNotMatch(draw(true), /sends nothing by itself|Nothing leaves your PC/);
   assert.match(draw(false), /does not check for updates at startup/);
-  assert.match(render(matter(launch).data), /does not check for updates at startup/);
+  assert.match(render(matter(launch).data), /looks at one small file on this site/);
+  assert.match(read('content/privacy.md'), /looks at one small file on this site/);
   assert.doesNotMatch(draw(false), /looks at one small file/);
 });
 
@@ -130,7 +135,6 @@ test('gameplay clips: each one is there in two sizes, small enough, and never lo
 
 test('the standalone Summit time trial uses the site Hub and keeps its own leaderboard', () => {
   assert.match(launch, /id="summit-24"/);
-  assert.match(launch, /Practice Summit 24\.sh/);
   assert.match(launch, /300 km\/h/);
   assert.match(launch, /3\.2 seconds within 15 m/);
   assert.match(launch, /self-reported/);

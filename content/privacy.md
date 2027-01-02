@@ -17,9 +17,9 @@ Updates are opt-in. When you make an account you can ask for an email when the g
 
 <h3 id="stardust-ethereum">Stardust: Ethereum</h3>
 
-The Linux Play-Friday alpha starts from the bundled Godot engine. It does not contact this website to check for updates at startup.
+**Updates.** Each time it starts, the game looks at one small file on this site to see if there’s an update. The request adds nothing about you or your game to what any web request shows, such as your IP address. You can turn it off in the game’s settings.
 
-**Conversations.** The microphone starts off. You can leave it off and choose a line or type a reply. If you enable it, speech recognition runs on your computer. The game also generates dialogue and reads replies aloud locally. These features do not need a cloud voice service. Conversation text can be stored in your local save.
+**Conversations.** You choose a line or type a reply, and people answer in writing. The first download has no voices and doesn’t use your microphone. What you type or pick, and what people answer, is stored in your local save. The game doesn’t send it anywhere.
 
 **Summit 24 practice.** Solo lap times stay on your computer until you confirm Share best lap. The game sends a random installation key, your best time, 12 gate times and the names of your control and camera presets. The Hub checks the splits and keeps a hash of the key with the fastest time, presets and submission date. A short pilot alias, time, rank and presets appear on the public practice board. This does not use your website account.
 
@@ -45,7 +45,7 @@ When you follow an external link—such as GitHub, GitHub Sponsors, Ko-fi, Disco
 
 <h2 id="accounts">Accounts</h2>
 
-When public downloads open, you’ll need a free account to download the Stardust alpha. Every page and every browser game here works without one.
+You need a free account to download the Stardust alpha. Every page and every browser game here works without one.
 
 - **What is stored:** your email address, your username, a bcrypt hash of your password (never the password itself), and anything you add to your profile: a display name, a short bio, a Discord username. Stardust runs you finish while signed in (times, circuit splits and the game build), and your Dogfight wins and losses against other signed-in pilots are stored with the account too. Guest runs never leave your browser.
 - **Your age:** if sign-up asks when you were born, the month and year are used once to check that you're old enough and then thrown away. The account keeps only that you are. If you aren't, no account is made and nothing you typed is stored; a cookie called `age_hold` remembers the answer for a day, without saying who you are. An older account is asked once before its first download, and if the answer is too young, the account keeps that so I can remove it.
