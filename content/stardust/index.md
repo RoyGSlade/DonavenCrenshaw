@@ -1,18 +1,19 @@
 ---
 title: "Stardust: Ethereum, a free alpha"
 layout: "stardust-launch"
-description: "Ride the train into North Quay, talk to your neighbours by voice or text, race at Summit 24 and watch three mech fights from the Play-Friday alpha."
+description: "Ride the train into North Quay, talk to your neighbours, race at Summit 24 and watch three mech fights from the Play-Friday alpha."
 branch: "stardust"
 skin: "stardust"
 page_kind: "game-download"
 ogImage: "assets/images/social/stardust-ethereum-card.jpg"
 ogImageAlt: "The Stardust: Ethereum logo over a harbour city at night, with towers, cranes and a ringed planet."
-# Keep the link empty until this exact Linux build is available through the account hub.
-download_linux: ""
+# The hub decides when these open: the page follows it by itself. An empty link leaves its button off.
+download_windows: "https://api.donavencrenshaw.com/api/stardust/downloads/windows"
+download_linux: "https://api.donavencrenshaw.com/api/stardust/downloads/linux"
 friend_play: true
 ai_page: true
 church: true
-update_check: false
+update_check: true
 ---
 
 <header class="sl-hero" id="sl-top">
@@ -23,7 +24,7 @@ update_check: false
 <p>One life in North Quay. Get off the train, find your flat and decide what to do with your first paycheque.</p>
 <p>Talk your way into a job, race a speeder or put a mech in the ring. If you die, the city remembers what you did.</p>
 <div class="sl-actions"><a class="sl-btn" href="#stadiums">Watch three fights</a><a href="#get">Alpha details ↓</a></div>
-<small>Play-Friday · Free desktop alpha · 64-bit Linux</small>
+<small>Play-Friday · Free desktop alpha · 64-bit Windows and Linux</small>
 </div>
 </header>
 
@@ -50,13 +51,13 @@ update_check: false
 <figure class="sl-big sl-edge"><img src="assets/images/stardust-ethereum/mule.webp" data-clip="/assets/video/stardust-ethereum/mule.mp4" data-clip-label="Film: driving the Mule down a wide town street past parked cars and shops" width="1600" height="775" loading="lazy" alt="Driving through town in the Mule as a green tram comes the other way"><figcaption>Driving the Mule through town.</figcaption></figure>
 <div class="sl-two">
 <figure><img src="assets/images/stardust-ethereum/ward.webp" width="1202" height="676" loading="lazy" alt="The receiving desk at Ward 06, where Ora signs for a delivery"><figcaption>The receiving desk at Ward 06, where Ora signs for deliveries.</figcaption></figure>
-<figure><img src="assets/images/friday/fen.png" width="1600" height="900" loading="lazy" alt="Fen Pike remembers a promise outside the depot. The conversation includes a microphone option."><figcaption>Talking to Fen Pike. Choose a reply, type your own or use your microphone.</figcaption></figure>
+<figure><img src="assets/images/friday/fen.png" width="1600" height="900" loading="lazy" alt="Fen Pike remembers a promise outside the depot. The conversation includes a microphone option."><figcaption>Talking to Fen Pike. Choose a reply or type your own.</figcaption></figure>
 </div>
 <div class="sl-two sl-places">
 <div><h3>Ask Fen about the cart fund.</h3>
 <p>Holster with <kbd>0</kbd>, face a resident and press <kbd>F</kbd>. Choose a reply, or press <kbd>T</kbd> to type and <kbd>Enter</kbd> to send it. Make Fen a promise in the morning and he can bring it up that afternoon.</p>
-<p>The microphone starts off. Press <kbd>V</kbd> during a conversation to switch it on or off. With <strong>Just talk</strong> disabled, hold <kbd>V</kbd> while you speak. You can hear replies out loud, too.</p>
-<p>Open <strong>Settings → Talking</strong> to choose how people answer. The speech and dialogue models run on your computer. <!-- when:ai_page <a href="stardust/ai/#sa-voices">How the voices work</a> --></p></div>
+<p>In this version, people answer in writing. Speaking to them with your microphone and hearing replies out loud are coming next, as an extra download.</p>
+<p>The speech and dialogue models will run on your computer. <!-- when:ai_page <a href="stardust/ai/#sa-voices">How the voices work</a> --></p></div>
 <figure><a href="assets/images/friday/armed.png"><img src="assets/images/friday/armed.png" width="1600" height="900" loading="lazy" alt="A rifle drawn on a North Quay street, with ammunition, health and the minimap visible."></a><figcaption><strong>Out on the street.</strong> Vault, slide and take cover. Your first live shot calls a patrol, even if you miss. Break the officers’ line of sight to lose wanted stars.</figcaption></figure>
 </div>
 </div></section>
@@ -72,7 +73,7 @@ update_check: false
 <div class="sl-trial-copy">
 <p class="sl-kicker">Summit 24 &nbsp; / &nbsp; 8.24 km</p>
 <h2 id="summit-heading">Solo lap times</h2>
-<p>Take the tram to Summit 24 and press <kbd>F3</kbd> in the pits, or open <strong>Practice Summit 24.sh</strong> in Play-Friday. No entry fee, no rivals.</p>
+<p>Take the tram to Summit 24 and press <kbd>F3</kbd> in the pits. No entry fee, no rivals.</p>
 <p>Press <kbd>F2</kbd> or D-pad down to mix three control layouts with three cameras. Cross all 12 gates in order, then choose <strong>Lap Board → Share best lap</strong>.</p>
 <p class="sl-fact">Community practice times are self-reported. Rejoins, pit stops and penalties exclude a lap.</p>
 </div>
@@ -146,25 +147,24 @@ update_check: false
 <section class="sl-band sl-enamel" id="get"><div class="sl-in sl-get">
 <div>
 <h2>Play-Friday alpha</h2>
-<p>This is a free test build of Stardust: Ethereum for 64-bit Linux. It includes the engine and local voices. Expect rough edges.</p>
-<!-- unless:download_linux <p class="sl-fact">Public downloads are not open yet. There’s no confirmed release date.</p> -->
-<p>When downloads open, you’ll need a <a href="account/">free account</a> on this site.</p>
-<!-- on:download_linux -->
+<p>This is a free test build of Stardust: Ethereum for 64-bit Windows and Linux. Voices are coming next, as an extra download. Expect rough edges.</p>
+<p>To download it, you need a <a href="account/">free account</a> on this site.</p>
 <div class="sl-dl">
-<a class="sl-btn" data-download-name="stardust-alpha-linux" data-link="download_linux" aria-disabled="true" role="link">Linux, 64-bit <span>about 4 GB</span></a>
+<a class="sl-btn" data-download-name="stardust-alpha-windows" data-link="download_windows" aria-disabled="true" role="link">Windows, 64-bit <span>about 1 GB</span></a>
+<a class="sl-btn" data-download-name="stardust-alpha-linux" data-link="download_linux" aria-disabled="true" role="link">Linux, 64-bit <span>about 1 GB</span></a>
 </div>
 <p data-download-status role="status" hidden></p>
-<!-- off -->
 <p><!-- unless:update_check Play-Friday does not check for updates at startup. --><!-- when:update_check When it starts, the game looks at one small file on this site to check for updates. You can turn that off in Settings. --></p>
 <p>People in the game swear, get hurt and die. You can turn the swearing off in the settings.</p>
 </div>
 <dl>
-<div><dt>Starting the game</dt><dd>Extract the whole <code>Play-Friday.tar.gz</code> archive and keep the folder together. Run <code>./play-friday</code> inside it. Choose <strong>Wake up</strong> to start or <strong>Go on</strong> to continue.</dd></div>
+<div><dt>Starting the game</dt><dd>Unpack the whole zip into a folder and keep the files together. Nothing is installed. On Windows, double-click <code>StardustEthereum.exe</code>. On Linux, run <code>StardustEthereum.x86_64</code>. Choose <strong>Wake up</strong> to start or <strong>Go on</strong> to continue.</dd></div>
+<div><dt>Windows may warn you</dt><dd>The game isn’t signed, so Windows may say “Windows protected your PC”. If you got the zip from this page, click “More info”, then “Run anyway”.</dd></div>
 <div><dt>First trip into town</dt><dd>The game prepares the city for your graphics card the first time you enter. This can take a while. Later visits load faster.</dd></div>
-<div><dt>Space and hardware</dt><dd>The archive is about 4 GB and the unpacked game takes about 5 GB. Allow 9 GB for both, plus room for saves. We tested this build on Linux with Vulkan and an NVIDIA RTX 5070 Laptop GPU. Minimum hardware requirements are still being tested.</dd></div>
+<div><dt>Space and hardware</dt><dd>The zip is about 1 GB and the unpacked game takes about 1.5 GB. Allow 2.5 GB for both, plus room for saves. Our estimate is 16 GB of memory and a Vulkan graphics card with 4 GB of its own. So far we have only tried the game on a few fast PCs with NVIDIA cards. Minimum hardware requirements are still being tested.</dd></div>
 <div><dt>Controls</dt><dd>Keyboard and mouse, or a controller. Typing your own words needs a keyboard.</dd></div>
-<div><dt>Voice or text</dt><dd>The microphone is optional and starts off. TinyASR or Whisper transcribes speech, LFM3 can generate replies and Kokoro reads them aloud. You can adjust volume under <strong>Settings → Sound → Voices</strong>. For written dialogue only, run <code>./play-friday --written</code>.</dd></div>
-<div><dt>Local conversations</dt><dd>Your computer handles speech and dialogue. Conversation text can appear in your local save. See <a href="privacy/#stardust-ethereum">what the game stores and shares</a>.</dd></div>
+<div><dt>Voice or text</dt><dd>This version is text only: pick a line or type your own, and people answer in writing. Voices come next, as an extra download. Then TinyASR or Whisper transcribes speech, LFM3 can generate replies and Kokoro reads them aloud.</dd></div>
+<div><dt>Local conversations</dt><dd>Conversations stay on your computer. What you type can appear in your local save. See <a href="privacy/#stardust-ethereum">what the game stores and shares</a>.</dd></div>
 <!-- on:friend_play --><div><dt>Joining a friend</dt><dd>The menu includes an experimental <strong>Join a friend</strong> option for a home network or Tailscale. We haven’t verified a remote session in this build.</dd></div><!-- off -->
 </dl>
 </div></section>
@@ -174,7 +174,7 @@ update_check: false
 <div class="sl-three">
 <div><h3>Who made it</h3><p>My name is Donaven Crenshaw, and I'm the director behind what you see. I spend a lot of my free time building tools that will help me build more things. I've been stuck in that loop for a while.</p>
 <p>Stardust is a game I've dreamed of for a long time: a TTRPG where the game is the GM, and all you have to worry about is playing. What a wonderful world. I can't wait to build out the multiplayer and make it even more meaningful. But as with all things, this shit takes time.</p><!-- when:ai_page <p><a href="stardust/ai/">How Donaven uses AI</a></p> --></div>
-<div><h3>What is AI-made</h3><p>Donaven makes Stardust with AI helpers. MiniMax-Music3 made the city music. ElevenLabs made the title theme and eulogy music. ElevenLabs also voices the arena announcer and provides some sound effects. The tram uses maya1. Kokoro voices residents.</p></div>
+<div><h3>What is AI-made</h3><p>Donaven makes Stardust with AI helpers. MiniMax-Music3 made the city music. ElevenLabs made the title theme and eulogy music. ElevenLabs also voices the arena announcer and provides some sound effects. The tram uses maya1. Kokoro will voice residents when the voices arrive.</p></div>
 <div><h3>Reporting a bug</h3><p>Use the report button in the game. You pick how much to send, and you can read every word before you press Send. The <a href="privacy/">privacy page</a> says what's in it. You can also post it in the <a href="https://discord.gg/qjntnnd9cD">Discord</a> and say what you were doing when it happened. The full credits are in the game under Settings.</p></div>
 </div></div></section>
 

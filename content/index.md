@@ -28,7 +28,7 @@ ogImageAlt: "The Stardust: Ethereum logo over a harbour city at night."
           <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12 4 4L19 6" /></svg>
         </span>
         <h3 class="stat-number metal-text">Playable</h3>
-        <p>The <a href="stardust/">Stardust alpha</a> now includes local voices, a city map and three mech stadiums. Public downloads aren’t open yet. When they open, you’ll need a free account to download it.</p>
+        <p>The <a href="stardust/">Stardust alpha</a> now includes a city map and three mech stadiums. Voices are coming next. You need a free account to download it.</p>
       </article>
       <article class="noir-card stat-tile">
         <span class="icon-ring" aria-hidden="true">

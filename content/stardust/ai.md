@@ -5,7 +5,7 @@ description: "How Donaven Crenshaw uses AI to make Stardust: Ethereum. Tim, Qwen
 branch: "stardust"
 skin: "stardust"
 page_kind: "article"
-voices: "included"
+voices: "next"
 ogImage: "assets/images/social/stardust-ethereum-card.jpg"
 ogImageAlt: "The Stardust: Ethereum logo over a harbour city at night, with towers, cranes and a ringed planet."
 ---
@@ -55,7 +55,7 @@ ogImageAlt: "The Stardust: Ethereum logo over a harbour city at night, with towe
 <li><h3><small>Dialogue</small>LFM3</h3><p>The game decides what happened and what the resident knows. <a href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3</a> can put that into the resident’s own words. Some replies stay scripted.</p></li>
 <li><h3><small>Text to speech</small>Kokoro</h3><p><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> can read replies aloud. Adjust the volume in <strong>Settings → Sound → Voices</strong>.</p></li>
 </ol>
-<p class="sa-note"><b>Included in Play-Friday.</b> The Linux alpha comes with all three stages. They run locally. Your microphone starts off. Face a resident, press F with your weapons holstered and press V to switch the mic on. You can also choose a line or press T to type. For written dialogue only, start the game with <code>./play-friday --written</code>.</p>
+<p class="sa-note"><b>Coming next.</b> None of the three stages is in the first download. They come afterwards, as an extra download, and run on your computer. Until then, people answer in writing: face a resident, press F with your weapons holstered, then choose a line or press T to type.</p>
 </div></section>
 <section class="sa-band sa-cream" id="sa-offline"><div class="sa-in sa-two">
 <div><h2>Why it runs on your own PC</h2>
@@ -80,7 +80,7 @@ ogImageAlt: "The Stardust: Ethereum logo over a harbour city at night, with towe
 <div><dt>Code</dt><dd>Mostly written by Claude and ChatGPT's Codex.</dd></div>
 <div><dt>3D models</dt><dd>Many are built with Tim.</dd></div>
 <div><dt>Music</dt><dd>MiniMax-Music3 in the city. ElevenLabs for the title theme and the eulogy.</dd></div>
-<div><dt>Voices</dt><dd>Kokoro reads resident replies. The arena announcer uses ElevenLabs and the tram voice uses maya1.</dd></div>
+<div><dt>Voices</dt><dd>Kokoro will read resident replies when the voices arrive. The arena announcer uses ElevenLabs and the tram voice uses maya1.</dd></div>
 <div><dt>Sounds</dt><dd>Some are from ElevenLabs. The full list is in the game's credits.</dd></div>
 <div><dt>This page</dt><dd>Donaven wrote it. Claude polished the wording and Codex updated the Play-Friday details.</dd></div>
 </dl>
