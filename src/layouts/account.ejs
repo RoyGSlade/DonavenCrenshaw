@@ -11,7 +11,7 @@
                 <header class="acct-head">
                     <p class="acct-eyebrow mono">Account · <%= new URL(hubUrl).host %></p>
                     <h1 class="section-title acct-title" data-acct-title>Your account</h1>
-                    <p class="acct-lede" data-acct-lede>One account for the games and tools on this site. Sign in and every Stardust circuit you finish goes on the leaderboard.</p>
+                    <p class="acct-lede" data-acct-lede>One account for the games and tools on this site. Save your racer times and get ready for Stardust downloads.</p>
                 </header>
 
                 <p><a href="<%= siteRoot %>community/">Community votes</a> · One equal vote per account in each poll I open.</p>
@@ -27,6 +27,19 @@
                     <button class="btn-noir" type="button" data-acct-retry>Try again</button>
                 </div>
 
+                <%# Outside the signed-in and signed-out parts: a reset link has to work in both. %>
+                <section class="noir-card noir-card--lit acct-card acct-reset" aria-labelledby="acct-reset-title" data-password-reset-choose hidden>
+                    <h2 id="acct-reset-title" class="acct-card-title mono">Choose a new password</h2>
+                    <form class="acct-form" novalidate>
+                        <label>New password<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="200" aria-describedby="acct-reset-hint"></label>
+                        <label>Repeat new password<input name="repeat" type="password" autocomplete="new-password" required minlength="10" maxlength="200"></label>
+                        <p class="acct-hint" id="acct-reset-hint">At least 10 characters, with a letter and a number.</p>
+                        <p class="acct-status" role="alert" data-password-reset-status></p>
+                        <button class="btn-noir btn-noir--solid" type="submit">Set new password</button>
+                    </form>
+                </section>
+                <p class="acct-status acct-notice" role="alert" data-acct-notice></p>
+
                 <!-- Signed out -->
                 <div class="acct-guest" data-view-only="guest" hidden>
                     <%# A friend invite (?friend=<username>) waits here until the visitor signs in; the page then asks again. %>
@@ -40,7 +53,7 @@
                         </div>
                     </section>
 
-                    <section class="noir-card noir-card--lit acct-card acct-auth" aria-labelledby="acct-auth-title">
+                    <section class="noir-card noir-card--lit acct-card acct-auth" aria-labelledby="acct-auth-title" data-acct-auth>
                         <h2 id="acct-auth-title" class="visually-hidden">Sign in or create an account</h2>
                         <div class="acct-tabs mono" role="tablist" aria-label="Account">
                             <button type="button" role="tab" id="acct-tab-signin" aria-controls="acct-signin" aria-selected="true" data-acct-tab="signin">Sign in</button>
@@ -52,18 +65,38 @@
                             <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
                             <p class="acct-status" role="alert" data-acct-status></p>
                             <button class="btn-noir btn-noir--solid" type="submit">Sign in</button>
-                            <p class="acct-fine">Forgot your password? There's no reset email yet. <a href="contact/">Get in touch</a> and it can be reset by hand.</p>
                         </form>
+
+                        <div class="acct-form acct-forgot" data-acct-forgot data-password-forgot>
+                            <details>
+                                <summary class="acct-fine">Forgot your password?</summary>
+                                <form class="acct-form" novalidate>
+                                    <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+                                    <p class="acct-status" role="status" data-password-forgot-status></p>
+                                    <button class="btn-noir" type="submit">Send reset link</button>
+                                </form>
+                            </details>
+                            <p class="acct-fine" data-password-forgot-contact hidden>There's no reset email yet. <a href="contact/">Get in touch</a> and it can be reset by hand.</p>
+                        </div>
 
                         <form id="acct-signup" class="acct-form" role="tabpanel" aria-labelledby="acct-tab-signup" data-acct-form="signup" novalidate hidden>
                             <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
                             <label>Username<input name="username" type="text" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_\-]{3,20}" spellcheck="false" aria-describedby="acct-username-hint"></label>
-                            <p class="acct-hint" id="acct-username-hint">3–20 letters, numbers, - or _. Shown on leaderboards.</p>
+                            <p class="acct-hint" id="acct-username-hint">3–20 letters, numbers, - or _. Other people can see it.</p>
                             <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="200" aria-describedby="acct-password-hint"></label>
                             <p class="acct-hint" id="acct-password-hint">At least 10 characters, with a letter and a number.</p>
+                            <%# Shown when the hub asks for it (GET /api/users/signup-rules). %>
+                            <fieldset class="acct-born" data-acct-born hidden>
+                                <legend>When were you born?</legend>
+                                <select name="birthMonth" aria-label="Month" autocomplete="bday-month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+                                <input name="birthYear" type="text" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="Year" autocomplete="bday-year">
+                            </fieldset>
+                            <p class="acct-hint">Used once to check your age, then thrown away.</p>
+                            <label class="acct-switch"><input name="updatesEmail" type="checkbox" role="switch" aria-describedby="acct-updates-hint"><span class="acct-switch-track" aria-hidden="true"></span><span class="acct-switch-label">Email me when the game gets an update</span></label>
+                            <p class="acct-hint" id="acct-updates-hint">Optional. You can change this on your account page any time.</p>
                             <p class="acct-status" role="alert" data-acct-status></p>
                             <button class="btn-noir btn-noir--solid" type="submit">Create account</button>
-                            <p class="acct-fine">By creating an account you agree to the <a href="<%= siteLink('privacy') %>">privacy notice</a>. Opt-in updates only. No forced tracking.</p>
+                            <p class="acct-fine">By creating an account you agree to the <a href="<%= siteLink('privacy') %>">privacy notice</a>. The account keeps your email, username and a scrambled password. Separately, the site counts visits and download clicks as daily totals that aren't tied to you.</p>
                         </form>
                     </section>
 
@@ -71,7 +104,8 @@
                         <div class="noir-card acct-card">
                             <h2 class="acct-card-title mono">What it's for</h2>
                             <ul class="acct-list">
-                                <li><strong>Your name on the boards.</strong> Only signed-in runs count. Every finished circuit, and every full run of all five, is saved with its rank.</li>
+                                <li><strong>The Stardust download.</strong> You’ll need a free account when alpha downloads open.</li>
+                                <li><strong>Your racer times.</strong> Every circuit you finish in the browser racer while signed in is saved.</li>
                                 <li><strong>Dogfight wins.</strong> When you and your opponent are both signed in, every win counts as a casual account record. New Dogfight titles are paused until combat can be verified. Existing titles remain yours.</li>
                                 <li><strong>A profile.</strong> A display name and a short bio, nothing more.</li>
                             </ul>
@@ -148,7 +182,7 @@
                     <%# Avatar, title and profile visibility: how the pilot shows up on boards, comments and /u/. %>
                     <section class="noir-card noir-card--lit acct-card acct-pilot" id="pilot-card" aria-labelledby="acct-pilot-title">
                         <div class="acct-card-head"><h2 id="acct-pilot-title" class="acct-card-title mono">Pilot card</h2></div>
-                        <p class="acct-hint acct-pilot-hint">How you appear on leaderboards, in comments and on your profile.</p>
+                        <p class="acct-hint acct-pilot-hint">How you appear in comments and on your profile.</p>
                         <div class="acct-pilot-grid">
                             <fieldset class="acct-fieldset acct-avatars">
                                 <legend class="acct-sub-title mono">Avatar</legend>
@@ -175,7 +209,7 @@
                         <div class="acct-card-head"><h2 id="acct-ship-title" class="acct-card-title mono">Your ship</h2><a class="acct-link mono" data-acct-play-link href="games/stardust/">Customize in the game →</a></div>
                         <div class="acct-ship-body">
                             <div class="ship-slot" data-acct-ship></div>
-                            <p class="acct-hint acct-ship-hint" data-acct-ship-hint>The ship you fly in Stardust. Change its parts and paint in the game's garage; it shows here, on your public profile if you choose, and as a small tag on leaderboard rows.</p>
+                            <p class="acct-hint acct-ship-hint" data-acct-ship-hint>The ship you fly in Stardust. Change its parts and paint in the game's garage; it shows here, on your public profile if you choose.</p>
                         </div>
                         <p class="acct-status" role="status" data-acct-status="ship"></p>
                     </section>
@@ -201,12 +235,12 @@
                             <ul class="acct-show-list">
                                 <% [['bio', 'Bio', 'The short bio from your profile.'],
                                     ['titles', 'Titles', 'Every title you have earned.'],
-                                    ['bests', 'Best times', 'Your best time and rank on each Stardust board.'],
+                                    ['bests', 'Best times', 'Your best time on each racer circuit, and its rank.'],
                                     ['dogfight', 'Dogfight record', 'Your Dogfight wins and losses.'],
                                     ['events', 'Event results', 'Weekly placements. These show even while your profile is private.'],
                                     ['ship', 'Ship', 'The ship you have equipped, drawn from the garage.'],
-                                    ['devices', 'Device badges', 'A small icon on leaderboard rows for the device and controls you flew with.'],
-                                    ['settings', 'Flight settings', 'Let others copy my flight settings from the leaderboards. Off until you switch it on. Shares your camera, controls, key and controller bindings and HUD layout, nothing about your account. Works even while your profile is private.']].forEach(([key, label, hint]) => { %>
+                                    ['devices', 'Device badges', 'A small icon beside your racer times for the device and controls you flew with.'],
+                                    ['settings', 'Flight settings', 'Let others copy my flight settings. Off until you switch it on. Shares your camera, controls, key and controller bindings and HUD layout, nothing about your account. Works even while your profile is private.']].forEach(([key, label, hint]) => { %>
                                 <li class="acct-show-row" data-acct-show-row="<%= key %>">
                                     <label class="acct-switch"><input type="checkbox" role="switch" data-acct-show-key="<%= key %>" aria-describedby="acct-show-<%= key %>-hint"><span class="acct-switch-track" aria-hidden="true"></span><span class="acct-switch-label"><%= label %></span></label>
                                     <p class="acct-hint" id="acct-show-<%= key %>-hint"><%= hint %></p>
@@ -239,7 +273,7 @@
 
                     <div class="acct-grid">
                         <section class="noir-card acct-card acct-stardust" aria-labelledby="acct-sd-title">
-                            <div class="acct-card-head"><h2 id="acct-sd-title" class="acct-card-title mono">Stardust</h2><a class="acct-link mono" href="stardust/">Game page →</a></div>
+                            <div class="acct-card-head"><h2 id="acct-sd-title" class="acct-card-title mono">Stardust</h2><a class="acct-link mono" href="stardust/racer/">Game page →</a></div>
                             <ol class="acct-bests" data-acct-bests></ol>
                             <p class="acct-empty" data-acct-bests-empty>No saved times yet. <a href="games/stardust/">Fly a circuit</a> while signed in and your best times and ranks show here.</p>
                             <div class="acct-splits" data-acct-splits hidden>
@@ -249,7 +283,7 @@
                         </section>
 
                         <section class="noir-card acct-card acct-wide acct-challenges" id="challenges" aria-labelledby="acct-ch-title">
-                            <div class="acct-card-head"><h2 id="acct-ch-title" class="acct-card-title mono">Challenges</h2><a class="acct-link mono" href="stardust/#fastest-runs">Leaderboard →</a></div>
+                            <div class="acct-card-head"><h2 id="acct-ch-title" class="acct-card-title mono">Challenges</h2></div>
                             <p class="acct-hint acct-ch-hint">A challenge is one fixed full run for someone to beat. Send one from the game after a full run; it stays open for 14 days. Times are casual: provisional and checked for plausibility. New account achievements, titles and competitive rewards require gameplay verification or review; local discoveries and puzzles remain playable.</p>
                             <div class="acct-ch-cols">
                                 <section aria-labelledby="acct-inbox-title">
@@ -315,6 +349,12 @@
                             <p class="acct-status" role="status" data-acct-status></p>
                             <button class="btn-noir btn-noir--solid" type="submit">Save profile</button>
                         </form>
+
+                        <section class="noir-card acct-card" id="updates" aria-labelledby="acct-updates-title">
+                            <h2 id="acct-updates-title" class="acct-card-title mono">Update emails</h2>
+                            <label class="acct-switch"><input type="checkbox" role="switch" data-acct-updates><span class="acct-switch-track" aria-hidden="true"></span><span class="acct-switch-label">Email me when the game gets an update</span></label>
+                            <p class="acct-status" role="status" data-acct-status="updates"></p>
+                        </section>
 
                         <form class="noir-card acct-card acct-form" data-acct-form="email" aria-labelledby="acct-email-title" novalidate>
                             <h2 id="acct-email-title" class="acct-card-title mono">Sign-in email</h2>

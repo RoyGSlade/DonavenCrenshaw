@@ -35,6 +35,6 @@ hero_scene: "lamp"
 
   <section class="section-block now-honest-state" aria-labelledby="honest-state">
     <div class="section-header"><div><h2 id="honest-state" class="section-title">Try the current builds</h2><p class="section-desc">Everything here is playable or downloadable today.</p></div></div>
-    <div class="reading-text"><p><a href="../stardust/">Stardust</a> runs in your browser with nothing to install; sign in to put your times on the board. <a href="../underplain/pdfmanager/">PDFManager</a> runs in your browser too. <a href="../kingdoms-caravans/">Kingdoms &amp; Caravans 0.3.2</a> is still available as an early Windows playtest. All of them are early builds; real play and honest feedback are what move them forward.</p></div>
+    <div class="reading-text"><p><a href="../stardust/racer/">The Stardust racer</a> runs in your browser with nothing to install; sign in to save your times. <a href="../underplain/pdfmanager/">PDFManager</a> runs in your browser too. <a href="../kingdoms-caravans/">Kingdoms &amp; Caravans 0.3.2</a> is still available as an early Windows playtest. All of them are early builds; real play and honest feedback are what move them forward.</p></div>
   </section>
 </div>

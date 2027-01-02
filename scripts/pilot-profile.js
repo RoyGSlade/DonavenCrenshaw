@@ -152,7 +152,7 @@ function run(page) {
         $('[data-pf-bare]').hidden = true;
         if (!name) {
             heading('No pilot in this link');
-            view('missing', 'This link is missing a username, or it got cut off. Find a pilot on the leaderboards and open their name.');
+            view('missing', 'This link is missing a username, or it got cut off. Ask for the link again.');
             return;
         }
         view('loading', 'Loading the pilot…');
@@ -164,7 +164,7 @@ function run(page) {
         }
         if (!res.ok) {
             heading('Pilot not found');
-            view('missing', `No pilot is called ${name}. Usernames have to match exactly; check the link, or find them on the leaderboards.`);
+            view('missing', `No pilot is called ${name}. Usernames have to match exactly; check the link.`);
             return;
         }
         const raw = res.data || {};

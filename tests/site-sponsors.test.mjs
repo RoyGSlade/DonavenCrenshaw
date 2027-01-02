@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ejs from 'ejs';
-import { cleanSponsors, buildSponsorWall, groupKeyFor, parseSponsorshipsResponse } from '../scripts/sponsors.mjs';
+import { cleanSponsors, buildSponsorWall, groupKeyFor, parseSponsorshipsResponse, mergeSponsors } from '../scripts/sponsors.mjs';
 
 const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const render = (wall) => ejs.render(read('src/components/sponsor-wall.ejs'), {
@@ -121,4 +121,12 @@ test('the sync pages through GitHub, keeps linked profiles, and drops anyone no 
     assert.deepEqual(asked, [null, 'c1']);
     assert.deepEqual(rows.map((r) => [r.login, r.group, r.profile]), [['Nova', 'top', 'Nova_1'], ['vega', 'base', null]]);
     assert.throws(() => collect(() => ({ errors: [{ type: 'INSUFFICIENT_SCOPES' }] }), { sponsors: [] }), /INSUFFICIENT_SCOPES/);
+});
+
+test('live sponsors from the hub join the ones in the file, and keep a linked profile', () => {
+  const file = { sponsors: [{ login: 'Monalisa', name: 'Mona', amountUSD: 5, since: '2026-12', profile: 'mona' }, { login: 'older', amountUSD: 25, since: '2026-11' }] };
+  const live = [{ login: 'monalisa', amountUSD: 100, oneTime: false, since: '2027-01' }, { login: 'gift', amountUSD: null, oneTime: true, since: '2027-01' }];
+  const rows = cleanSponsors(mergeSponsors(file, live).sponsors);
+  assert.deepEqual(rows.map((r) => [r.login, r.group, r.profile]), [['monalisa', 'top', 'mona'], ['gift', 'thanks', null], ['older', 'mid', null]]);
+  assert.equal(mergeSponsors(file, null).sponsors.length, 2, 'without the webhook the file is used as it is');
 });

@@ -8,7 +8,7 @@ import { CUSTOM_TRACK } from '../projects/Space-Shooter/tracks/custom-track.js';
 import { releaseText, isCustomTrackLive } from '../projects/Space-Shooter/systems/customTrack.js';
 import { checkTrack } from '../projects/Space-Shooter/engine/trackChecks.js';
 import { currentWeekly, weeklyById, weeklyStatus, weeklyGameUrl, weeklyPreviewSvg } from '../projects/Space-Shooter/systems/weekly.js';
-import { buildSponsorWall } from './sponsors.mjs';
+import { buildSponsorWall, mergeSponsors } from './sponsors.mjs';
 import { cleanKofiGoal } from './kofiGoal.mjs';
 import { loadDevlogEntries, renderDevlogHtml, injectDevlog, DEVLOG_DIRNAME } from './devlog.mjs';
 
@@ -219,7 +219,7 @@ async function initPublicDir(site) {
     await fs.writeFile(gameEntry, gameHtml.replaceAll('https://donavencrenshaw.com/games/stardust/', routeUrl(site, 'games/stardust/')));
     if (fs.existsSync(path.join(ROOT_DIR, 'scripts'))) {
         await fs.ensureDir(path.join(PUBLIC_DIR, 'scripts'));
-        for (const filename of ['script.js', 'smoke.js', 'light-engine.js', 'account.js', 'account-story.js', 'email-verification.js', 'voting.js', 'voting-carousel.js', 'visits.js', 'stardust-boards.js', 'stardust-challenge.js', 'social.js', 'share.js', 'profile.js', 'pilot-ui.js', 'stardust-weekly.js', 'pilot-profile.js', 'ship-info.js', 'ship-ui.js', 'christmas.js', 'christmas-state.js']) {
+        for (const filename of ['script.js', 'smoke.js', 'light-engine.js', 'account.js', 'account-story.js', 'email-verification.js', 'password-reset.js', 'stardust-downloads.js', 'voting.js', 'voting-carousel.js', 'visits.js', 'stardust-boards.js', 'stardust-challenge.js', 'social.js', 'share.js', 'profile.js', 'pilot-ui.js', 'stardust-weekly.js', 'stardust-launch.js', 'stardust-ai.js', 'pilot-profile.js', 'ship-info.js', 'ship-ui.js', 'christmas.js', 'christmas-state.js']) {
             await copyIfPresent(path.join(ROOT_DIR, 'scripts', filename), path.join(PUBLIC_DIR, 'scripts', filename));
         }
     }
@@ -256,6 +256,7 @@ function validateHubSnapshot(snapshot) {
         leaderboard: list(snapshot.stardust?.leaderboard, 'stardust.leaderboard'),
         platinum: list(snapshot.platinum10 ?? snapshot.golden100, 'platinum10').slice(0, 10),
         features: list(snapshot.votes?.features, 'votes.features'),
+        sponsors: Array.isArray(snapshot.sponsors) ? snapshot.sponsors : null,
         kofi: cleanKofiGoal(snapshot.kofi)
     };
 }
@@ -532,7 +533,7 @@ async function main() {
     const updates = validateUpdates(await readJson('updates.json', { required: true }));
     const redirects = await readJson('redirects.json', { required: true });
     const hubSnapshot = validateHubSnapshot(await readJson('hub-snapshot.json'));
-    const sponsorWall = buildSponsorWall(await readJson('sponsors.json'), { basePath: site.basePath });
+    const sponsorWall = buildSponsorWall(mergeSponsors(await readJson('sponsors.json'), hubSnapshot?.sponsors), { basePath: site.basePath });
     const components = await loadComponents();
 
     await initPublicDir(site);

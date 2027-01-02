@@ -1,48 +1,48 @@
 ---
 layout: "home"
 title: "Stardust, games and free software"
-description: "Race your friends in Stardust, a free browser game by Donaven Crenshaw, then try the Kingdoms & Caravans playtest and underplain's free software."
+description: "Explore the Stardust: Ethereum alpha in North Quay, try the Kingdoms & Caravans playtest and find free software from underplain."
 branch: "underplain"
 skin: "underplain"
 page_kind: "underplain-home"
 lead_game: "stardust"
-hero_kicker: "FREE BROWSER GAME · EARLY BUILD"
-hero_title: "Race your friends in Stardust."
-hero_sub: "Build your ship, fly five drift circuits, and chase the weekly leaderboard. Set a time and dare your friends to beat it."
+hero_kicker: "PLAY-FRIDAY · DESKTOP ALPHA"
+hero_title: "One life in Stardust."
+hero_sub: "Ride the train into North Quay. Talk to your neighbours, race at Summit 24 or fight for prize money in three mech stadiums."
 mission_title: "Build freedom."
 mission_sub: "Accessible tools, creative games, and useful automation. Built to give you more control over your time, creativity, and everyday life."
-ogImage: "assets/images/stardust/alpha-relay-flight.webp"
-current_state_date: "2026-12-09"
-ogImageAlt: "Stardust gameplay: the courier ship flying the Alpha Relay circuit."
+ogImage: "assets/images/social/stardust-ethereum-card.jpg"
+current_state_date: "2027-01-01"
+ogImageAlt: "The Stardust: Ethereum logo over a harbour city at night."
 ---
 
 <div class="container stack-gap-lg home-page-content">
   <section class="section-block" aria-labelledby="current-state">
     <div class="section-header">
       <div><h2 id="current-state" class="section-title section-label">Current state</h2><p class="section-desc">What's playable now, where the limits are, and how to join in.</p></div>
-      <time class="section-subtitle mono" datetime="2026-12-09">2026-12-09</time>
+      <time class="section-subtitle mono" datetime="2027-01-01">2027-01-01</time>
     </div>
     <div class="stat-row">
       <article class="noir-card stat-tile">
         <span class="icon-ring" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12 4 4L19 6" /></svg>
         </span>
-        <h3 class="stat-number metal-text">Shipped</h3>
-        <p>PDFManager went up on the site in November. Stardust's five circuits, ship garage, custom builds in ranked runs, friend challenges and Dogfight rooms are all still playable while the new version gets built.</p>
+        <h3 class="stat-number metal-text">Playable</h3>
+        <p>The <a href="stardust/">Stardust alpha</a> now includes local voices, a city map and three mech stadiums. Public downloads aren’t open yet. When they open, you’ll need a free account to download it.</p>
       </article>
       <article class="noir-card stat-tile">
         <span class="icon-ring" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false"><path d="M12 4 21 20H3L12 4Z" /><path d="M12 9v5m0 3v.01" /></svg>
         </span>
         <h3 class="stat-number metal-text">Coming next</h3>
-        <p>A full revamp of Stardust, racing included, is close. After that, Stardust becomes Planetfall. <a href="focus/">Focus</a>, the planner I run all of this with, is coming soon. Kingdoms &amp; Caravans is on hold for now.</p>
+        <p>More of Stardust after the alpha. <a href="focus/">Focus</a>, the planner I run all of this with, is coming soon. Kingdoms &amp; Caravans is on hold for now.</p>
       </article>
       <article class="noir-card stat-tile">
         <span class="icon-ring" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h14" /><path d="m13 7 5 5-5 5" /></svg>
         </span>
         <h3 class="stat-number metal-text">Join in</h3>
-        <p><a href="games/stardust/">Build a ship and fly a run</a>, <a href="stardust/weekly/">try the weekly track</a>, or send a friend your full-network challenge. Sign in before flying to put your time on the board.</p>
+        <p><a href="stardust/#stadiums">Watch the three Stadium Road fights</a> and tell me which arena you’d try first in the <a href="https://discord.gg/qjntnnd9cD">Discord</a>.</p>
       </article>
     </div>
   </section>
@@ -60,10 +60,10 @@ ogImageAlt: "Stardust gameplay: the courier ship flying the Alpha Relay circuit.
     <div class="section-header"><div><h2 id="participate" class="section-title section-label">Play it. Test it. Improve it.</h2><p class="section-desc">The most useful support right now is real play, real use, and reproducible feedback.</p></div></div>
     <div class="noir-card reading-text">
       <ul>
-        <li><a href="games/stardust/">Fly a Stardust run</a>, then send the leaderboard to a friend who thinks they're faster.</li>
+        <li><a href="stardust/#get">Check the Play-Friday build details</a> and see how the controls work.</li>
         <li><a href="kingdoms-caravans/">Try the Kingdoms &amp; Caravans playtest</a> and tell me where the city stopped making sense.</li>
         <li><a href="focus/">Read what Focus does</a> and tell me if it's something you'd use.</li>
-        <li><a href="https://discord.gg/qjntnnd9cD" target="_blank" rel="noopener noreferrer">Join the Discord</a> to hear first when the new Stardust is up.</li>
+        <li><a href="https://discord.gg/qjntnnd9cD" target="_blank" rel="noopener noreferrer">Join the Discord</a> to talk Stardust and hear about updates.</li>
         <li><a href="https://github.com/RoyGSlade" target="_blank" rel="noopener noreferrer">Follow the source and the rest of the work on GitHub</a>.</li>
       </ul>
     </div>
