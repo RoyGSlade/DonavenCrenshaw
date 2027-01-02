@@ -8,17 +8,6 @@
     <div class="content-wrapper">
         <main id="main-content" tabindex="-1">
             <% const importedProjects = data.importedProjects || []; %>
-            <%
-              // The mission introduces the existing game showcase. Times come from the committed hub
-              // snapshot, so the homepage never waits on (or breaks with) the hub.
-              const snap = data.hubSnapshot;
-              const podium = snap ? snap.leaderboard.slice(0, 3) : [];
-              const two = (n) => String(n).padStart(2, '0');
-              const clock = (ms) => {
-                const t = Math.max(0, Math.round(Number(ms) || 0));
-                return `${Math.floor(t / 60000)}:${two(Math.floor(t / 1000) % 60)}.${two(Math.floor((t % 1000) / 10))}`;
-              };
-            %>
             <section class="container home-mission" aria-labelledby="home-mission-title">
                 <div class="home-mission-copy">
                     <p class="section-label">DONAVEN CRENSHAW · GAMES &amp; FREE SOFTWARE</p>
@@ -30,37 +19,18 @@
             <% if (frontmatter.lead_game === 'stardust') { %>
                 <section class="container home-stardust-lead" aria-labelledby="stardust-lead-title">
                     <div class="home-stardust-copy">
-                        <% const wk = data.weekly; %>
-                        <% if (wk) { %>
-                        <%# This week's time trial. An <a>, not a <section>: verifySite reads the lead up to its first </section>. %>
-                        <a class="home-weekly" href="<%= siteRoot %>stardust/weekly/" data-sd-weekly-banner data-event-id="<%= wk.id %>" data-state="<%= wk.state %>">
-                            <span class="home-weekly-tag mono">Weekly</span>
-                            <span class="home-weekly-title">Week <%= wk.week %> · <%= wk.title %></span>
-                            <span class="home-weekly-status mono" data-sd-weekly-status><%= wk.state === 'upcoming' ? `Opens ${wk.opensText}` : wk.state === 'live' ? `Live · closes ${wk.closesText}` : 'Closed · see the results' %></span>
-                            <span class="home-weekly-go" aria-hidden="true">→</span>
-                        </a>
-                        <% } %>
                         <p class="section-label"><%= frontmatter.hero_kicker %></p>
                         <h2 id="stardust-lead-title"><%= frontmatter.hero_title %></h2>
                         <p class="home-stardust-lede"><%= frontmatter.hero_sub %></p>
                         <div class="home-stardust-actions">
-                            <a class="sd-cta home-stardust-play" href="<%= siteRoot %>games/stardust/">PLAY STARDUST</a>
-                            <a class="btn-noir" href="<%= siteRoot %>stardust/#fastest-runs">LEADERBOARD</a>
+                            <a class="sd-cta home-stardust-play" href="<%= siteRoot %>stardust/">EXPLORE THE ALPHA</a>
                         </div>
-                        <p class="home-stardust-rules">Nothing to install. Guests fly every circuit; only runs flown while <a href="<%= siteRoot %>account/">signed in</a> go on the leaderboard.</p>
+                        <p class="home-stardust-rules">Preview the Linux build. A <a href="<%= siteRoot %>account/">free account</a> will be needed when downloads open.</p>
                     </div>
                     <div class="home-stardust-side">
                         <a class="home-stardust-visual" href="<%= siteRoot %>stardust/" aria-label="About Stardust">
-                            <img src="<%= siteRoot %>assets/images/stardust/alpha-relay-flight.webp" width="1200" height="750" alt="The courier ship boosting away from the launch portal on Alpha Relay, with the lap timer, hull and fuel gauges and the circuit minimap." loading="eager" fetchpriority="high">
+                            <img src="<%= siteRoot %>assets/images/stardust-ethereum/fountain.webp" width="2000" height="1125" alt="The fountain in the town square at dusk, with lit skyscrapers behind it" loading="eager" fetchpriority="high">
                         </a>
-                        <% if (podium.length) { %>
-                        <div class="home-stardust-board" aria-labelledby="stardust-lead-board">
-                            <p id="stardust-lead-board" class="mono home-stardust-board-title">TIME TO BEAT · FULL NETWORK<% if (snap.generatedAt) { %> · <time datetime="<%= snap.generatedAt %>"><%= snap.generatedAt.slice(0, 10) %></time><% } %></p>
-                            <ol>
-                                <% podium.forEach((row) => { %><li><span class="mono"><%= two(row.rank) %></span><span><%= row.name %></span><span class="mono"><%= clock(row.timeMs) %></span></li><% }); %>
-                            </ol>
-                        </div>
-                        <% } %>
                     </div>
                 </section>
             <% } else if (frontmatter.hero_title) { %><%- include('hero', { frontmatter }) %><% } %>
@@ -108,6 +78,5 @@
     <script src="<%= siteRoot %>scripts/script.js"></script>
     <script src="<%= siteRoot %>scripts/light-engine.js"></script>
     <script src="<%= siteRoot %>scripts/smoke.js"></script>
-    <% if (data.weekly) { %><script type="module" src="<%= siteRoot %>scripts/stardust-weekly.js"></script><% } %>
 </body>
 </html>

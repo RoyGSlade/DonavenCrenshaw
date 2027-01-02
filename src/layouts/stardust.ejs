@@ -2,22 +2,6 @@
 <html lang="en">
 <%- components.head %>
 <%
-  // Results come from data/hub-snapshot.json, committed by the hub. Without it the
-  // sections render honest empty states, so the page never depends on the hub.
-  const snap = data.hubSnapshot;
-  const board = snap ? snap.leaderboard.slice(0, 10) : [];
-  const asOf = snap && snap.generatedAt ? snap.generatedAt.slice(0, 10) : null;
-  const two = (n) => String(n).padStart(2, '0');
-  const clock = (ms) => {
-    const t = Math.max(0, Math.round(Number(ms) || 0));
-    return `${Math.floor(t / 60000)}:${two(Math.floor(t / 1000) % 60)}.${two(Math.floor((t % 1000) / 10))}`;
-  };
-  const day = (iso) => (iso ? String(iso).slice(0, 10) : '');
-  // Snapshot rows may carry username, avatarPreset and title (newer hub
-  // snapshots); older ones only have a name, so each part degrades on its own.
-  const avatarFile = (id) => ((data.avatars || []).find((a) => a.id === id) || {}).file;
-  const rarity = (r) => (['common', 'rare', 'epic', 'legendary', 'unique'].includes(r) ? r : 'common');
-  const isUser = (u) => /^[A-Za-z0-9_-]{3,20}$/.test(String(u || ''));
   const wk = data.weekly;
 %>
 <body class="site-shell stardust-page" data-branch="stardust">
@@ -35,8 +19,8 @@
                     <span class="sd-wb-copy">One lap, every shard. Fastest time wins the <%= (wk.rewards && wk.rewards.championTitle) || 'Champion' %> title; <%= wk.week === 1 ? "the top 3 earn pending Planetfall early-access entitlements (codes later), and all eligible finishers earn Challenger." : "the winner gets a hull variant named after them, each podium place has its own title, and both-week finishers earn Week 2 Hero." %></span>
                 </span>
                 <span class="sd-wb-side">
-                    <span class="sd-wb-status" data-sd-weekly-status><%= wk.state === 'upcoming' ? `Opens ${wk.opensText}` : wk.state === 'live' ? `Live · closes ${wk.closesText}` : 'Closed · see the results' %></span>
-                    <span class="sd-wb-go"><span data-sd-weekly-go><%= wk.state === 'live' ? 'Fly it now' : wk.state === 'closed' ? 'Results' : 'See the track' %></span> <span aria-hidden="true">→</span></span>
+                    <span class="sd-wb-status" data-sd-weekly-status><%= wk.state === 'upcoming' ? `Opens ${wk.opensText}` : wk.state === 'live' ? `Live · closes ${wk.closesText}` : 'Closed' %></span>
+                    <span class="sd-wb-go"><span data-sd-weekly-go><%= wk.state === 'live' ? 'Fly it now' : wk.state === 'closed' ? 'See the track' : 'See the track' %></span> <span aria-hidden="true">→</span></span>
                 </span>
             </a>
 <% } %>
@@ -54,64 +38,31 @@
                 stardust-weekly.js drives [data-sd-weekly-banner]. %>
             <section class="sd-section sd-custom sd-weekly-slot" id="weekly" aria-labelledby="sd-weekly-slot-title" data-sd-weekly-banner data-event-id="<%= wk.id %>" data-state="<%= wk.state %>">
                 <span id="custom-track" class="sd-anchor" aria-hidden="true"></span>
-                <div class="sd-section-head"><h2 id="sd-weekly-slot-title">Weekly time trial</h2><p class="sd-meta">Week <%= wk.week %> · one lap · its own leaderboard</p></div>
+                <div class="sd-section-head"><h2 id="sd-weekly-slot-title">Weekly time trial</h2><p class="sd-meta">Week <%= wk.week %> · one lap</p></div>
                 <div class="sd-weekly-slot-grid">
                     <a class="sd-weekly-slot-map" href="stardust/weekly/"><img src="<%= wk.layout %>" alt="<%= wk.title %> layout: start/finish, checkpoints and <%= wk.shards %> numbered shards, obstacles hidden" width="<%= wk.layoutWidth %>" height="<%= wk.layoutHeight %>" loading="lazy"></a>
                     <div>
                         <p class="sd-copy"><strong>Week <%= wk.week %> · <%= wk.title %>.</strong> A new hand-built track every week, outside the five-circuit network. Collect every shard, then cross the finish line: no portal. Mines, bouncing asteroids and corner sentries that shoot slow ships. Fastest time when the week closes takes the <%= (wk.rewards && wk.rewards.championTitle) || 'champion' %> title; <%= wk.week === 1 ? "the top 3 earn pending Planetfall early-access entitlements (codes later), and all eligible finishers earn Challenger." : "the winner gets a hull variant named after them, each podium place has its own title, and both-week finishers earn Week 2 Hero." %></p>
-                        <p class="sd-custom-status"><strong data-sd-weekly-status><%= wk.state === 'upcoming' ? `Opens ${wk.opensText}` : wk.state === 'live' ? `Live · closes ${wk.closesText}` : 'Closed · see the results' %></strong></p>
+                        <p class="sd-custom-status"><strong data-sd-weekly-status><%= wk.state === 'upcoming' ? `Opens ${wk.opensText}` : wk.state === 'live' ? `Live · closes ${wk.closesText}` : 'Closed' %></strong></p>
                         <div class="sd-actions">
-                            <a class="sd-cta" href="stardust/weekly/"><span data-sd-weekly-go><%= wk.state === 'live' ? 'Fly it now' : wk.state === 'closed' ? 'Results' : 'See the track' %></span> <span aria-hidden="true">→</span></a>
-                            <a class="sd-text-link" href="#fastest-runs" data-sd-weekly-board="<%= wk.id %>">Weekly leaderboard ↓</a>
+                            <a class="sd-cta" href="stardust/weekly/"><span data-sd-weekly-go><%= wk.state === 'live' ? 'Fly it now' : wk.state === 'closed' ? 'See the track' : 'See the track' %></span> <span aria-hidden="true">→</span></a>
                         </div>
                     </div>
                 </div>
             </section>
 <% } else if (custom) { %>
             <section class="sd-section sd-custom" id="custom-track" aria-labelledby="sd-custom-title" data-sd-custom data-release-at="<%= custom.releaseAt %>" data-ready="<%= custom.ready ? 'true' : 'false' %>">
-                <div class="sd-section-head"><h2 id="sd-custom-title">Custom track</h2><p class="sd-meta">One lap · its own leaderboard</p></div>
-                <p class="sd-copy">A new circuit outside the five-circuit network: launch from the portal, fly one lap and bring it home. It has a leaderboard of its own and doesn’t count toward the full network, its splits or its medals.</p>
+                <div class="sd-section-head"><h2 id="sd-custom-title">Custom track</h2><p class="sd-meta">One lap</p></div>
+                <p class="sd-copy">A new circuit outside the five-circuit network: launch from the portal, fly one lap and bring it home. It doesn’t count toward the full network, its splits or its medals.</p>
                 <p class="sd-custom-status" data-sd-custom-status><% if (custom.live) { %>Open now.<% } else if (custom.releaseText) { %>Opens <time datetime="<%= custom.releaseAt %>"><%= custom.releaseText %></time>.<% } else { %>Coming soon.<% } %></p>
                 <div class="sd-actions" data-sd-custom-play<% if (!custom.live) { %> hidden<% } %>>
                     <a class="sd-cta" href="games/stardust/?track=custom">Fly the custom track <span aria-hidden="true">→</span></a>
-                    <a class="sd-text-link" href="#fastest-runs" data-sd-custom-board>Its leaderboard ↓</a>
                 </div>
             </section>
 <% } %>
-            <section class="sd-section sd-boards" id="fastest-runs" aria-labelledby="sd-runs-title" data-sd-boards>
-                <div class="sd-section-head">
-                    <h2 id="sd-runs-title">Leaderboard</h2>
-                    <p class="sd-meta" data-sd-board-meta><% if (asOf) { %>Snapshot · <time datetime="<%= snap.generatedAt %>"><%= asOf %></time><% } else { %>Accounts only<% } %></p>
-                </div>
-                <div class="sd-board-tabs" role="tablist" aria-label="Leaderboard" data-sd-board-tabs hidden>
-                    <% [['full', 'Full network'], ['alpha-relay', 'Alpha Relay'], ['beacon-prime', 'Beacon Prime'], ['dustfall-station', 'Dustfall Station'], ['nether-crossing', 'Nether Crossing'], ['iron-veil', 'Iron Veil']].forEach(([id, label], i) => { %>
-                    <button type="button" role="tab" aria-selected="<%= i === 0 ? 'true' : 'false' %>" tabindex="<%= i === 0 ? 0 : -1 %>" aria-controls="sd-board-list" data-sd-board="<%= id %>"><%= label %></button>
-                    <% }) %>
-                    <%# Only once the custom track has opened (stardust-boards.js shows it). %>
-                    <% if (wk) { %><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="sd-board-list" data-sd-board="<%= wk.id %>" data-sd-weekly-tab>Week <%= wk.week %> · <%= wk.title %></button>
-                    <% } else if (data.customTrack) { %><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="sd-board-list" data-sd-board="custom-track" data-sd-custom-tab<% if (!data.customTrack.live) { %> hidden<% } %>>Custom track</button><% } %>
-                </div>
-                <%# Signed-in pilots only, on the full network: whose times, and a jump to your own. %>
-                <div class="sd-board-tools" data-sd-board-tools hidden>
-                    <div class="sd-scope" role="group" aria-label="Whose times">
-                        <button type="button" aria-pressed="true" aria-controls="sd-board-list" data-sd-scope="global">Global</button>
-                        <button type="button" aria-pressed="false" aria-controls="sd-board-list" data-sd-scope="friends">Friends</button>
-                    </div>
-                    <button type="button" class="sd-jump" aria-pressed="false" aria-controls="sd-board-list" data-sd-jump>Jump to my time</button>
-                </div>
-                <div id="sd-board-list" role="tabpanel" aria-live="polite" data-sd-board-list>
-                <% if (board.length) { %>
-                <ol class="sd-board sd-board--pilots">
-                    <% board.forEach((row) => { %>
-                    <% const file = avatarFile(row.avatarPreset); const who = row.displayName || row.name || row.username || 'A pilot'; %>
-                    <li><span class="sd-rank"><%= two(row.rank) %></span><span class="pilot-avatar pilot-avatar--sm" aria-hidden="true" data-kind="<%= file ? 'preset' : 'letter' %>"><% if (file) { %><img src="<%= file %>" alt="" width="28" height="28" loading="lazy" decoding="async"><% } else { %><span class="pilot-avatar-letter"><%= String(who).trim().charAt(0).toUpperCase() || '?' %></span><% } %></span><span class="sd-name"><% if (isUser(row.username)) { %><a class="sd-pilot" href="u/?name=<%= encodeURIComponent(row.username) %>"><%= who %></a><% } else { %><span class="sd-pilot"><%= who %></span><% } %><% if (row.title && row.title.title) { %> <span class="pilot-chip pilot-chip--<%= rarity(row.title.rarity) %>"><%= row.title.title %></span><% } %></span><span class="sd-time"><%= clock(row.timeMs) %></span><span class="sd-date"><%= day(row.setAt) %></span></li>
-                    <% }) %>
-                </ol>
-                <% } else { %>
-                <p class="sd-empty">No saved runs yet. The first pilot with an account to finish all five circuits takes the top spot.</p>
-                <% } %>
-                </div>
-                <p class="sd-board-note" data-sd-board-note>Only runs flown while signed in count. <a href="account/#create">Create an account</a> and your next finished circuit is on the board.</p>
+            <section class="sd-section" id="fastest-runs" aria-labelledby="sd-runs-title">
+                <h2 id="sd-runs-title">The leaderboard is moving into the game</h2>
+                <p class="sd-copy">The racer's leaderboard is no longer on this site. It will come back later inside <a href="stardust/">Stardust: Ethereum</a>. Every pilot's name and time is kept.</p>
             </section>
             <div class="sd-section sd-join" id="join-in"><%- include('support-ladder', { variant: 'full' }) %></div>
 <%- parts.slice(1).join('') %>
@@ -138,7 +89,7 @@
         <form method="dialog" class="sd-gate-close"><button type="submit" aria-label="Close">×</button></form>
         <p class="sd-eyebrow">Before you launch</p>
         <h2 id="sd-gate-title">Your times won't be saved</h2>
-        <p>Guests can fly every circuit, but only signed-in pilots go on the leaderboard. Sign in and you'll come straight back here to launch.</p>
+        <p>Guests can fly every circuit, but only signed-in pilots have their times saved. Sign in and you'll come straight back here to launch.</p>
         <div class="sd-gate-actions">
             <a class="sd-cta" href="account/?next=/games/stardust/">Sign in</a>
             <a class="sd-cta sd-cta--quiet" href="account/?next=/games/stardust/#create">Create account</a>

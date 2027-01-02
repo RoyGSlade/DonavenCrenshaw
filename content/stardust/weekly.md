@@ -1,7 +1,7 @@
 ---
 title: "Stardust weekly time trial"
 layout: "stardust-weekly"
-description: "This week's Stardust time trial: one lap, every shard, fastest time wins. Live countdown, rules, track layout, leaderboard and pilot comments."
+description: "This week's Stardust time trial: one lap, every shard, fastest time wins. Live countdown, rules, track layout and pilot comments."
 branch: "stardust"
 skin: "stardust"
 page_kind: "game-weekly"

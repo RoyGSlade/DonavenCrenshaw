@@ -1,0 +1,37 @@
+<%
+  // Links and switches live in the page's front matter (content/stardust/index.md):
+  //   <!-- on:key -->html<!-- off -->   shown while key is set
+  //   <!-- when:key html -->            shown only once key is set
+  //   <!-- unless:key html -->          shown only while key is empty or false
+  //   data-link="key"                   becomes the download link once key holds an https address
+  const link = (key) => {
+    const value = String(frontmatter[key] || '').trim();
+    if (value && !/^https:\/\/[^\s"'<>]+$/.test(value)) throw new Error(`[BUILD ERROR] stardust page: ${key} must be an https address`);
+    return value;
+  };
+  const page_ = content
+    .replace(/<!-- on:(\w+) -->([\s\S]*?)<!-- off -->/g, (_, key, html) => (frontmatter[key] ? html : ''))
+    .replace(/<!-- when:(\w+) ([\s\S]*?) -->/g, (_, key, html) => (frontmatter[key] ? html : ''))
+    .replace(/<!-- unless:(\w+) ([\s\S]*?) -->/g, (_, key, html) => (frontmatter[key] ? '' : html))
+    .replace(/data-link="(\w+)" aria-disabled="true" role="link"/g, (off, key) => (link(key) ? `href="${link(key)}"` : 'aria-disabled="true" role="link"'));
+%><!DOCTYPE html>
+<html lang="en">
+<%- components.head %>
+<body class="site-shell stardust-page" data-branch="stardust">
+    <%# The browser racer used to live here. Old links to its sections go to its new page. %>
+    <script>
+        if (/^#(garage|race-friends|fastest-runs|weekly|custom-track|screens|how-it-plays|dogfight|join-in|credits)$/.test(location.hash)) location.replace('<%= siteRoot %>stardust/racer/' + location.hash);
+    </script>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <%- components.nav %>
+    <div class="content-wrapper">
+        <main id="main-content" class="sl-page" tabindex="-1">
+<%- page_ %>
+        </main>
+        <%- components.footer %>
+    </div>
+    <script src="<%= siteRoot %>scripts/script.js"></script>
+    <script src="<%= siteRoot %>scripts/stardust-launch.js" data-summit-hub="<%= typeof hubUrl === "string" ? hubUrl : "" %>" defer></script>
+    <script type="module" src="<%= siteRoot %>scripts/stardust-downloads.js"></script>
+</body>
+</html>

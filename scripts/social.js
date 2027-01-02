@@ -431,3 +431,13 @@ export function discordUnlinkText(data) {
     if (data?.rolesRemoved === false) return 'Unlinked. Discord didn’t answer, so a role may still show on the server; ask in the Discord and it will be removed.';
     return 'Unlinked.';
 }
+
+// Where to send somebody back to after signing in: only a path on this site. The cleaned-up
+// path is checked too, because "/.//other.example" turns into "//other.example".
+export function safeReturnPath(next, origin) {
+    if (!next || !next.startsWith('/') || next.startsWith('//') || next.includes('\\')) return null;
+    let url;
+    try { url = new URL(next, origin); } catch { return null; }
+    if (url.origin !== origin || url.pathname.startsWith('//')) return null;
+    return url.pathname + url.search + url.hash;
+}

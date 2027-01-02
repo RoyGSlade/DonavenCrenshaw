@@ -1,0 +1,83 @@
+/* How I use AI (/stardust/ai/). Everything is scoped to .sa-page. Fonts come from stardust-launch.css. */
+.sa-page h1, .sa-page h2, .sa-page h3 { color: inherit; font-weight: 700; letter-spacing: normal; text-transform: none; text-shadow: none; }
+.sa-page p { color: inherit; }
+.content-wrapper > main.sa-page { padding: 0; }
+.sa-page a:hover { color: inherit; text-shadow: none; }
+.sa-page a.sa-btn:hover { color: #1d1403; }
+.sa-page { --night:#071019; --navy:#0b1533; --cream:#f2e6cb; --ink:#14252a; --enamel:#0d4747; --dusk:#5b3b4f; --lamp:#ffc14d; --brick:#b8432a; }
+.sa-page * { box-sizing:border-box; min-width:0; }
+.sa-page { margin:0; background:var(--night); color:var(--cream); color-scheme:dark; font:17px/1.6 "Noto Sans",system-ui,sans-serif; overflow-x:clip; }
+.sa-page h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.sa-page h2, .sa-page h3, .sa-page .sa-btn, .sa-page time { font-family:Cabin,"Gill Sans","Noto Sans",sans-serif; }
+.sa-page h2 { font-size:clamp(32px,4.6vw,52px); line-height:1.05; margin:0 0 .4em; text-wrap:balance; }
+.sa-page h3 { font-size:22px; line-height:1.2; margin:0 0 .3em; }
+.sa-page p { margin:0 0 1em; max-width:60ch; }
+.sa-page p:last-child { margin-bottom:0; }
+.sa-page img { display:block; width:100%; height:auto; }
+.sa-page a { color:inherit; text-underline-offset:4px; }
+.sa-page a:focus-visible, .sa-page button:focus-visible, .sa-page summary:focus-visible { outline:3px solid var(--lamp); outline-offset:3px; }
+.sa-page figure { margin:0; }
+.sa-page figcaption { font-size:15px; line-height:1.45; padding-top:10px; }
+.sa-page .sa-in { max-width:1240px; margin:auto; }
+.sa-page .sa-band { padding:clamp(40px,6vw,88px) max(5vw,18px); }
+.sa-page .sa-btn { display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:10px 28px; background:var(--lamp); color:#1d1403; font-weight:700; font-size:20px; text-decoration:none; border-radius:4px; }
+.sa-page .sa-btn:hover { background:#ffd27d; }
+.sa-page .sa-cream { background:var(--cream); color:var(--ink); }
+.sa-page .sa-enamel { background:var(--enamel); }
+.sa-page .sa-dusk { background:var(--dusk); }
+.sa-page .sa-navy { background:var(--navy); }
+.sa-page time { display:block; font-weight:700; font-size:clamp(18px,1.9vw,24px); padding-top:8px; }
+.sa-page .sa-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,3vw,40px); }
+.sa-page .sa-big { margin-bottom:clamp(24px,3vw,40px); }
+.sa-page .sa-btn[aria-disabled] { cursor:default; }
+.sa-page ul { margin:0; padding-left:1.2em; }
+.sa-page li { margin-bottom:.6em; }
+.sa-page dl { margin:0; }
+.sa-page dl div { padding:16px 0; border-top:1px solid #f2e6cb40; }
+.sa-page dl div:last-child { border-bottom:1px solid #f2e6cb40; }
+.sa-page dt { font:700 20px/1.25 Cabin,"Gill Sans",sans-serif; margin-bottom:4px; }
+.sa-page dd { margin:0; max-width:60ch; }
+@media (max-width:760px) {
+    .sa-page .sa-two { grid-template-columns:minmax(0,1fr); }
+    .sa-page .sa-edge { margin-inline:calc(-1*max(5vw,18px)); }
+    .sa-page .sa-edge figcaption { padding-inline:max(5vw,18px); }
+}
+.sa-page .sa-fact { font-size:15px; line-height:1.5; opacity:.85; border-left:3px solid currentColor; padding-left:12px; }
+.sa-page h1.sa-t { position:static; width:auto; height:auto; overflow:visible; clip-path:none; font:700 clamp(46px,7.4vw,104px)/.95 Cabin,"Gill Sans","Noto Sans",sans-serif; margin:0 0 .3em; text-wrap:balance; }
+.sa-page .sa-open { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:0 24px; background:var(--dusk); padding:clamp(20px,3vw,40px) 0 clamp(28px,3vw,44px) max(5vw,18px); }
+.sa-page .sa-open p { font-size:clamp(18px,1.5vw,21px); line-height:1.5; max-width:30em; }
+.sa-page .sa-spin { position:relative; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.sa-page .sa-spin:active { cursor:grabbing; }
+.sa-page .sa-spin:focus-visible { outline:3px solid var(--lamp); outline-offset:-3px; }
+.sa-page .sa-spin img { pointer-events:none; }
+.sa-page .sa-open figcaption { padding:0 max(5vw,18px) 0 0; text-align:center; }
+.sa-page .sa-side { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(28px,5vw,80px); align-items:start; }
+.sa-page .sa-cream dl div { border-color:#14252a40; }
+.sa-page .sa-tower { display:block; width:min(100%,380px); margin:auto; }
+.sa-page .sa-tower rect.sa-w { fill:#0a1230; transition:fill .5s; }
+.sa-page .sa-tower rect.sa-on { fill:var(--lamp); }
+.sa-page .sa-path { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3.5vw,52px); }
+.sa-page .sa-path li { margin:0; border-top:4px solid var(--lamp); padding-top:16px; position:relative; }
+.sa-page .sa-path li::before { content:""; position:absolute; top:-11px; left:0; width:18px; height:18px; border-radius:50%; background:var(--lamp); }
+.sa-page .sa-path h3 small { display:block; font:600 16px/1.4 "Noto Sans",sans-serif; margin-bottom:2px; }
+.sa-page .sa-note { background:#071019; padding:16px 20px; border-radius:4px; max-width:62ch; }
+.sa-page .sa-long { max-width:66ch; }
+.sa-page .sa-big { font-size:clamp(18px,1.5vw,21px); line-height:1.55; }
+.sa-page .sa-fact { margin-top:1.4em; padding-top:12px; border-top:2px solid currentColor; font-size:16px; max-width:60ch; }
+.sa-page .sa-how { margin:clamp(28px,4vw,48px) 0 18px; }
+.sa-page .sa-path+.sa-note, .sa-page .sa-note+.sa-note { margin-top:clamp(24px,3vw,40px); }
+.sa-page .sa-dc { display:inline-flex; align-items:center; min-height:44px; margin-left:16px; }
+.sa-page #offline h2 { font-size:clamp(28px,3.2vw,42px); }
+.sa-page .sa-list { max-width:52em; }
+@media (max-width:760px) {
+    .sa-page #wrong { margin-top:22px; }
+}
+.sa-page .sa-note code { overflow-wrap:anywhere; }
+@media (max-width:760px) {
+    .sa-page .sa-open { grid-template-columns:minmax(0,1fr); padding:22px 0 30px; }
+    .sa-page .sa-open>div { padding:0 18px; }
+    .sa-page .sa-open figcaption { padding:0 18px; }
+    .sa-page .sa-side, .sa-page .sa-path { grid-template-columns:minmax(0,1fr); }
+    .sa-page .sa-path li { border-top:0; border-left:4px solid var(--lamp); padding:0 0 4px 20px; }
+    .sa-page .sa-path li::before { top:4px; left:-11px; }
+}

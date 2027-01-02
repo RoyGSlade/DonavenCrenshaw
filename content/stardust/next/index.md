@@ -1,16 +1,17 @@
 ---
 title: "The next Stardust"
 layout: "stardust-next"
-description: "Watch one minute of the next Stardust, recorded from the current build: an on-foot story aboard the freighter Tin Duchess, with fights, stealth, eight skills and fifteen hands-on games. In development, no date yet."
+description: "One minute of an earlier direction for Stardust, a story aboard the freighter Tin Duchess. It was dropped; the free alpha went another way."
 branch: "stardust"
 skin: "stardust"
 page_kind: "game-teaser"
 ogImage: "assets/video/stardust-next/poster.jpg"
+noindex: true
 ogImageAlt: "The bridge of the Tin Duchess seen from above, lit red by a hull breach alarm, with two boarders coming through the airlock."
 ---
 
 <header class="sn-hero">
-  <p class="pf-eyebrow">Stardust · the next version · in development</p>
+  <p class="pf-eyebrow">Stardust · an earlier direction · from 2026</p>
   <h1>Get out of <span>the cockpit.</span></h1>
   <p class="sn-lede">The next Stardust puts you on your feet aboard the Tin Duchess, a freighter one bad day from scrap. You start as the janitor.</p>
 </header>
@@ -19,15 +20,15 @@ ogImageAlt: "The bridge of the Tin Duchess seen from above, lit red by a hull br
   <video controls playsinline preload="metadata" width="1280" height="800" poster="assets/video/stardust-next/poster.jpg" aria-label="One minute of the next Stardust: cleaning the ship, a hull breach, a corridor fight, stealth, the skill games, a race and a dogfight.">
     <source src="assets/video/stardust-next/showcase.mp4" type="video/mp4">
   </video>
-  <figcaption><span>Recorded from the current build · 21 November 2026</span><span>Music: “Dustfall Station: Narrow Drift”, from today's Stardust.</span></figcaption>
+  <figcaption><span>Recorded from the earlier build · 21 November 2026</span><span>Music: “Dustfall Station: Narrow Drift”, from today's Stardust.</span></figcaption>
 </figure>
 
 <div class="sn-under">
   <div class="pf-actions">
-    <a class="pf-button" href="games/stardust/">Play today's Stardust <span aria-hidden="true">→</span></a>
+    <a class="pf-button" href="games/stardust/">Play the browser racer <span aria-hidden="true">→</span></a>
     <a class="pf-text-link" href="stardust/weekly/">This week's time trial</a>
   </div>
-  <p class="pf-caveat">The new game is not public yet and has no release date. Everything on this page comes from a working build, not a finished release.</p>
+  <p class="pf-caveat">This page shows an earlier direction for Stardust, recorded from a working build. The desktop alpha now starts in North Quay. <a href="stardust/">See the current alpha</a>.</p>
 </div>
 
 <section class="sn-quote" aria-label="A line from the game">
@@ -75,13 +76,12 @@ ogImageAlt: "The bridge of the Tin Duchess seen from above, lit red by a hull br
 </section>
 
 <section class="sn-status" aria-labelledby="sn-status-title">
-  <div><p class="pf-eyebrow">Where it stands</p><h2 id="sn-status-title">Playable start to finish. Not public yet.</h2></div>
+  <div><p class="pf-eyebrow">Where it stands</p><h2 id="sn-status-title">This was an earlier direction.</h2></div>
   <ul>
     <li class="is-done"><strong>Done:</strong> the six-scene opening plays from the first line to the last in the current build.</li>
     <li class="is-done"><strong>Staying:</strong> today's racing, the weekly board and Dogfight carry over unchanged.</li>
-    <li><strong>Next:</strong> a polish pass, then a full play-through by hand.</li>
-    <li><strong>Date:</strong> none yet. It goes up when it is good.</li>
+    <li><strong>Now:</strong> <a href="stardust/">Stardust: Ethereum</a>, a free alpha, replaces this story.</li>
   </ul>
 </section>
 
-<p class="pf-last-link"><a href="games/stardust/">Play today's Stardust while you wait <span aria-hidden="true">→</span></a></p>
+<p class="pf-last-link"><a href="games/stardust/">Play the browser racer <span aria-hidden="true">→</span></a></p>

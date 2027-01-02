@@ -12,7 +12,7 @@
 import {
     BOARDS, clock, nameOf, medalLabel, medalLine, splitRows, readFriendParam, inviteState,
     requestSentText, problemText, cleanUsername, inviteLink, inviteMessage, challengeRow, challengePath,
-    createHub, socialApi, discordLinkUrl, discordResult, discordUnlinkText
+    createHub, socialApi, discordLinkUrl, discordResult, discordUnlinkText, safeReturnPath
 } from './social.js';
 import { createShareBox } from './share.js';
 import { profilePath, lockedTitles, sortTitles, rarityLabel } from './profile.js';
@@ -22,7 +22,10 @@ import { familyName } from './ship-info.js';
 import { emailConfirmationToken, createEmailVerificationUi } from './email-verification.js';
 import { readSummary, achievementTiles, achievementCount, storyRows, STORY_EMPTY, STORY_OFFLINE } from './account-story.js';
 
+import { passwordResetToken, createPasswordResetUi } from './password-reset.js';
+
 let verificationToken = emailConfirmationToken(location, history);
+let resetToken = passwordResetToken(location, history);
 
 const tag = document.querySelector('script[data-hub]');
 const HUB = (tag?.dataset.hub || 'https://api.donavencrenshaw.com').replace(/\/+$/, '');
@@ -84,6 +87,26 @@ function runAccountPage(root, first) {
     let user = first.user;
     const paintEmailVerification = createEmailVerificationUi({ root, hub: HUB, token: verificationToken });
     verificationToken = null;
+    const resetUi = createPasswordResetUi({
+        root, hub: HUB, token: resetToken,
+        // A changed password ends that account's sessions. Somebody still signed in here (an old
+        // link, or another account's) stays signed in and reads the answer at the top.
+        onDone: async (message, kind = 'ok') => {
+            if (user) {
+                const now = await loadSession();
+                if (now.user || now.offline) { $('[data-acct-notice]').textContent = message; return; }
+                signedOut();
+            }
+            selectTab('signin');
+            status($('[data-acct-form="signin"]'), message, kind);
+        },
+    });
+    resetToken = null;
+    window.addEventListener('hashchange', () => {
+        if (!location.hash.startsWith('#reset=')) return;
+        $('[data-acct-notice]').textContent = '';
+        resetUi.setToken(passwordResetToken(location, history));
+    });
     window.addEventListener('hashchange', async () => {
         if (!location.hash.startsWith('#verify=')) return;
         paintEmailVerification.setToken?.(emailConfirmationToken(location, history));
@@ -105,7 +128,7 @@ function runAccountPage(root, first) {
         } else {
             if (view === 'guest') paintGuestInvite();
             title.textContent = 'Your account';
-            lede.textContent = 'One account for the games and tools on this site. Sign in and every Stardust circuit you finish goes on the leaderboard.';
+            lede.textContent = 'One account for the games and tools on this site. Save your racer times and get ready for Stardust downloads.';
         }
     }
 
@@ -116,7 +139,7 @@ function runAccountPage(root, first) {
     }
 
     function markField(form, field) {
-        for (const input of form.querySelectorAll('input, textarea')) input.removeAttribute('aria-invalid');
+        for (const input of form.querySelectorAll('input, textarea, select')) input.removeAttribute('aria-invalid');
         const input = field && form.elements[field];
         if (input) {
             input.setAttribute('aria-invalid', 'true');
@@ -144,10 +167,7 @@ function runAccountPage(root, first) {
     // ?next=/games/stardust/ sends people back where they came from after they
     // sign in or create an account. Only paths on this site are accepted.
     function returnPath() {
-        const next = new URLSearchParams(location.search).get('next');
-        if (!next || !next.startsWith('/') || next.startsWith('//') || next.includes('\\')) return null;
-        const url = new URL(next, location.origin);
-        return url.origin === location.origin ? url.pathname + url.search + url.hash : null;
+        return safeReturnPath(new URLSearchParams(location.search).get('next'), location.origin);
     }
 
     function signedIn(next, { isNew = false } = {}) {
@@ -187,6 +207,7 @@ function runAccountPage(root, first) {
         }
         $('[data-acct-form="signin"]').hidden = name !== 'signin';
         $('[data-acct-form="signup"]').hidden = name !== 'signup';
+        $('[data-acct-forgot]').hidden = name !== 'signin';
     }
     for (const tab of $$('[data-acct-tab]')) {
         tab.addEventListener('click', () => selectTab(tab.dataset.acctTab));
@@ -198,10 +219,27 @@ function runAccountPage(root, first) {
         });
     }
     if (location.hash === '#create') selectTab('signup');
+
+    // The hub says whether the form asks for an age. An answer that doesn't come leaves the
+    // question off; the hub then asks before a download instead.
+    const born = $('[data-acct-born]');
+    hub('/users/signup-rules').then((res) => { if (res.ok && res.data?.minAge > 0) born.hidden = false; });
+
+    // The hub refuses a rush of sign-ins before doing anything (BUSY), so trying again is safe.
+    async function patiently(form, path, body) {
+        for (let attempt = 0; ; attempt += 1) {
+            const res = await hub(path, { method: 'POST', body });
+            if (res.data?.code !== 'BUSY' || attempt === 4) return res;
+            status(form, 'A lot of people are signing in right now. Keeping your place…', 'info');
+            await new Promise((done) => setTimeout(done, 2500 + Math.random() * 4000));
+        }
+    }
     if (returnPath()) {
         const back = document.createElement('p');
         back.className = 'acct-fine';
-        back.textContent = returnPath().includes('/challenge/')
+        back.textContent = returnPath().startsWith(`${BASE}stardust/#get`)
+            ? 'You’ll go straight back to the download after signing in.'
+            : returnPath().includes('/challenge/')
             ? "You'll go straight back to the challenge after signing in."
             : returnPath().includes('/community/manage/')
                 ? "You'll return to poll management after signing in."
@@ -218,7 +256,7 @@ function runAccountPage(root, first) {
         if (!body.email || !form.elements.password.value) { status(form, 'Enter your email and password.'); markField(form, body.email ? 'password' : 'email'); return; }
         busy(form, async () => {
             status(form, 'Signing in…', 'info');
-            const res = await hub('/users/login', { method: 'POST', body });
+            const res = await patiently(form, '/users/login', body);
             if (!res.ok) { status(form, problem(res, 'Couldn’t sign in.')); markField(form, res.status === 401 ? 'password' : null); return; }
             form.reset();
             status(form, '');
@@ -238,9 +276,21 @@ function runAccountPage(root, first) {
             markField(form, 'password');
             return;
         }
+        body.updatesEmail = form.elements.updatesEmail.checked;
+        if (!born.hidden) {
+            body.birthMonth = Number(form.elements.birthMonth.value);
+            body.birthYear = Number(form.elements.birthYear.value);
+            if (!body.birthMonth || !/^\d{4}$/.test(form.elements.birthYear.value.trim())) {
+                status(form, 'Choose the month and year you were born.');
+                markField(form, body.birthMonth ? 'birthYear' : 'birthMonth');
+                return;
+            }
+        }
         busy(form, async () => {
             status(form, 'Creating your account…', 'info');
-            const res = await hub('/users/register', { method: 'POST', body });
+            const res = await patiently(form, '/users/register', body);
+            // The hub can ask for the age even when signup-rules never answered.
+            if (/^birth/.test(res.data?.field || '')) born.hidden = false;
             if (!res.ok) { status(form, problem(res, 'Couldn’t create the account.')); markField(form, res.data?.field); return; }
             form.reset();
             status(form, '');
@@ -271,6 +321,7 @@ function runAccountPage(root, first) {
         profile.elements.discordUsername.value = user.discordUsername || '';
         updateCount(profile.elements.bio);
         $('[data-acct-form="email"]').elements.email.value = user.email || '';
+        $('[data-acct-updates]').checked = user.updatesEmail === true;
 
         const link = inviteLink(location.origin, BASE, user.username);
         inviteShare.update({ link, message: inviteMessage(link), shareText: inviteMessage(), title: 'Stardust friend invite' });
@@ -1015,6 +1066,19 @@ function runAccountPage(root, first) {
             show('member');
             status(form, 'Saved.', 'ok');
         });
+    });
+
+    $('[data-acct-updates]').addEventListener('change', async (e) => {
+        const input = e.currentTarget;
+        const note = $('[data-acct-status="updates"]');
+        input.disabled = true;
+        const res = await hub('/users/profile', { method: 'PUT', body: { updatesEmail: input.checked } });
+        input.disabled = false;
+        if (res.status === 401) { signedOut('Your session ended. Sign in again.'); return; }
+        if (res.ok) user = res.data.user;
+        input.checked = user.updatesEmail === true;
+        note.textContent = res.ok ? (input.checked ? 'On. You’ll hear when there’s an update.' : 'Off.') : problem(res, 'Couldn’t save that.');
+        note.dataset.kind = res.ok ? 'ok' : 'error';
     });
 
     $('[data-acct-form="email"]').addEventListener('submit', (e) => {

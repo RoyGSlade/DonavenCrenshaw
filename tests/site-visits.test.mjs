@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { optedOut, sourceOf, viewBody, sendView, trackView } from '../scripts/visits.js';
+import { optedOut, sourceOf, viewBody, sendView, trackView, clickBody, pageTimer } from '../scripts/visits.js';
 
 const read = (name) => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
 const HUB = 'https://hub.example';
@@ -19,7 +19,7 @@ function track(over = {}) {
 test('a normal visit sends one beacon with the path and source to the hub', () => {
   const { counted, sent } = track();
   assert.equal(counted, true);
-  assert.deepEqual(sent, [{ url: `${HUB}/api/metrics/view`, body: { p: '/stardust/weekly/', s: 'direct' } }]);
+  assert.deepEqual(sent, [{ url: `${HUB}/api/metrics/view`, body: { p: '/stardust/weekly/', s: 'direct', v: 1 } }]);
   assert.equal(track({ hub: `${HUB}///` }).sent[0].url, `${HUB}/api/metrics/view`);
 });
 
@@ -69,9 +69,9 @@ test('a referrer is reduced to its hostname; same-site clicks are internal', () 
 });
 
 test('the body carries the path without query or hash, and nothing else', () => {
-  assert.deepEqual(JSON.parse(viewBody({ pathname: '/stardust/?via=x#top', search: '?via=reddit&token=abc', host: 'donavencrenshaw.com' })), { p: '/stardust/', s: 'reddit' });
-  assert.deepEqual(Object.keys(JSON.parse(viewBody(here))), ['p', 's']);
-  assert.deepEqual(JSON.parse(viewBody({})), { p: '/', s: 'direct' });
+  assert.deepEqual(JSON.parse(viewBody({ pathname: '/stardust/?via=x#top', search: '?via=reddit&token=abc', host: 'donavencrenshaw.com' })), { p: '/stardust/', s: 'reddit', v: 1 });
+  assert.deepEqual(Object.keys(JSON.parse(viewBody(here))), ['p', 's', 'v']);
+  assert.deepEqual(JSON.parse(viewBody({})), { p: '/', s: 'direct', v: 1 });
 });
 
 test('the beacon is a cookie-free text/plain request, so there is no CORS preflight', () => {
@@ -101,4 +101,26 @@ test('every page loads the counter, and it stores nothing in the browser', () =>
   assert.match(read('scripts/build.mjs'), /'visits\.js'/);
   const source = read('scripts/visits.js');
   assert.doesNotMatch(source, /document\.cookie|localStorage|sessionStorage|indexedDB|fingerprint|userAgent|screen\./);
+});
+
+test('clicks: downloads by file name, other sites by host only, links inside the site not at all', () => {
+  const click = (link) => JSON.parse(clickBody({ host: 'donavencrenshaw.com', ...link }));
+  assert.deepEqual(click({ href: 'https://github.com/a/b/releases/download/v1/Stardust%20Alpha-Windows.zip' }), { k: 'download', l: 'stardust-alpha-windows.zip' });
+  assert.deepEqual(click({ href: '/get/latest', name: 'stardust-linux' }), { k: 'download', l: 'stardust-linux' });
+  assert.deepEqual(click({ href: '/files/notes.txt', download: '' }), { k: 'download', l: 'notes.txt' });
+  assert.deepEqual(click({ href: 'https://www.ko-fi.com/donavencrenshaw?ref=secret' }), { k: 'click', l: 'ko-fi.com' });
+  assert.equal(clickBody({ href: 'https://donavencrenshaw.com/about/', host: 'donavencrenshaw.com' }), null);
+  assert.equal(clickBody({ href: 'mailto:someone@example.com', host: 'donavencrenshaw.com' }), null);
+});
+
+test('time: only seconds on screen, and the first report is marked', () => {
+  let t = 0;
+  const timer = pageTimer({ pathname: '/stardust/', now: () => t });
+  t = 5000;
+  assert.deepEqual(JSON.parse(timer.flush()), { k: 'time', p: '/stardust/', n: 5, f: 1 });
+  t = 60_000; // hidden
+  assert.equal(timer.flush(), null);
+  timer.show();
+  t = 62_000;
+  assert.deepEqual(JSON.parse(timer.flush()), { k: 'time', p: '/stardust/', n: 2 });
 });

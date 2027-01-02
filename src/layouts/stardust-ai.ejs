@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- components.head %>
+<body class="site-shell stardust-page" data-branch="stardust">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <%- components.nav %>
+    <div class="content-wrapper">
+        <main id="main-content" class="sa-page" data-voices="<%= frontmatter.voices %>" tabindex="-1">
+<%- content %>
+        </main>
+        <%- components.footer %>
+    </div>
+    <script src="<%= siteRoot %>scripts/script.js"></script>
+    <script src="<%= siteRoot %>scripts/stardust-ai.js" defer></script>
+</body>
+</html>

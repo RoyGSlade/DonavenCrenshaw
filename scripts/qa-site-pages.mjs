@@ -232,9 +232,8 @@ const SHOTS = [
     { name: 'profile-private', path: '/u/?name=vega', full: true },
     { name: 'profile-staff', path: '/u/?name=Roy_G_Slade', full: true },
     { name: 'profile-missing', path: '/u/?name=nobody_here', full: false, expect404: true },
-    { name: 'stardust', path: '/stardust/', full: false, parts: [['stardust-board', '#fastest-runs']] },
+    { name: 'stardust', path: '/stardust/racer/', full: false, parts: [['stardust-board-moved', '#fastest-runs']] },
     // The hub asleep: the board falls back to the build-time snapshot (names only, letter avatars).
-    { name: 'stardust-hub-asleep', path: '/stardust/', full: false, hubDown: true, parts: [['stardust-board-snapshot', '#fastest-runs']] },
     { name: 'weekly-upcoming', path: '/stardust/weekly/', full: true, now: UPCOMING },
     { name: 'weekly-live', path: '/stardust/weekly/', full: true, now: LIVE },
     { name: 'home', path: '/', full: false }

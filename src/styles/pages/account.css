@@ -29,6 +29,9 @@
 .acct-link:hover, .acct-link:focus-visible { color: var(--neon); }
 
 .acct-state { display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-6); max-width: 40rem; }
+.acct-reset { width: 100%; max-width: 40rem; }
+.acct-notice { margin: 0; color: var(--text-soft); }
+.acct-notice:empty { display: none; }
 .acct-state h2 { margin: 0; font-size: 1.1rem; }
 .acct-state p { margin: 0; color: var(--text-muted); }
 .acct-state[data-view-only="loading"] { grid-auto-flow: column; align-items: center; justify-content: start; }
@@ -322,3 +325,10 @@
 .acct-events-cup { width: 3rem; height: 3rem; fill: none; stroke: var(--text-secondary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8; }
 .acct-card .acct-events-empty p { font-size: 0.86rem; }
 @media (prefers-reduced-motion: reduce) { .acct-ach-tile, .acct-ach-tile.is-earned::after, .acct-ach-meter span { animation: none; transition: none; } }
+
+/* Sign-up: month and year of birth, side by side. */
+.acct-born { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); min-width: 0; margin: 0; padding: 0; border: 0; }
+.acct-born legend { padding: 0 0 var(--space-2); font-size: 0.82rem; font-weight: 600; color: var(--text-soft); }
+.acct-born select, .acct-born input { width: 100%; font: inherit; font-size: 0.95rem; }
+.acct-form label.acct-switch { color: var(--text-main); }
+.acct-born[hidden] + .acct-hint { display: none; }

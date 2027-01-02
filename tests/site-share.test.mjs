@@ -54,11 +54,14 @@ test('board rows carry hasSettings as a strict boolean', () => {
   assert.deepEqual(rows.map((r) => r.hasSettings), [true, false, false, false]);
 });
 
-test('every board draws the menu through the one shared row, so stardust, weekly and challenge pages all get it', () => {
+test('challenge pages draw the menu through the one shared row, and no other page shows a leaderboard', () => {
   const pilotUi = read('scripts/pilot-ui.js');
   assert.match(pilotUi, /shareMenu/);
-  for (const page of ['scripts/stardust-boards.js', 'scripts/stardust-weekly.js', 'scripts/stardust-challenge.js']) {
-    assert.match(read(page), /\.boardList\(/, `${page} draws rows with the shared boardList`);
+  assert.match(read('scripts/stardust-challenge.js'), /\.boardList\(/);
+  for (const page of ['scripts/stardust-boards.js', 'scripts/stardust-weekly.js']) assert.doesNotMatch(read(page), /boardList/, page);
+  for (const page of ['src/layouts/stardust.ejs', 'src/layouts/stardust-weekly.ejs']) {
+    assert.match(read(page), /The leaderboard is moving into the game/, page);
+    assert.doesNotMatch(read(page), /data-sd-board|data-wk-board|snap\.leaderboard/, page);
   }
   // The menu is plain links; nothing is changed from the leaderboard itself.
   const ui = read('scripts/ship-ui.js');
@@ -71,7 +74,7 @@ test('every board draws the menu through the one shared row, so stardust, weekly
 
 test('the account page has a Flight settings switch that starts off, and works with a private profile', () => {
   const page = read('src/layouts/account.ejs');
-  assert.match(page, /'settings', 'Flight settings', 'Let others copy my flight settings from the leaderboards\./);
+  assert.match(page, /'settings', 'Flight settings', 'Let others copy my flight settings\./);
   const account = read('scripts/account.js');
   assert.match(account, /settings: 'Flight settings'/);
   assert.match(account, /OPT_IN = \['settings'\]/);

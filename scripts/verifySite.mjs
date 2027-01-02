@@ -23,6 +23,8 @@ const requiredRoutes = [
     '/infinite-ages/',
     '/kingdoms-caravans/',
     '/stardust/',
+    '/stardust/racer/',
+    '/stardust/ai/',
     '/stardust/challenge/',
     '/stardust/weekly/',
     '/u/',
@@ -191,8 +193,9 @@ if (!/<h1\b[^>]*>Build freedom\.<\/h1>/i.test(mission)) failures.push('homepage 
 if (!/href="[^"]*about\/#build-freedom"/i.test(mission)) failures.push('homepage mission must link to the fuller About mission');
 if (!stardustLead || home.indexOf(mission) > home.indexOf(stardustLead)) failures.push('homepage must show Stardust immediately after its mission');
 if (!/<h2\b/i.test(stardustLead)) failures.push('homepage Stardust showcase needs a second-level heading');
-if (!/href="[^"]*games\/stardust\/"[^>]*>PLAY STARDUST</i.test(stardustLead)) failures.push('homepage Stardust lead is missing a direct Play link');
-if (!/signed in[\s\S]*leaderboard/i.test(stardustLead)) failures.push('homepage Stardust lead does not say which runs count');
+if (!/href="[^"]*\/stardust\/"[^>]*>EXPLORE THE ALPHA</i.test(stardustLead)) failures.push('homepage Stardust lead is missing the alpha link');
+if (/racer|games\/stardust|stardust\/weekly/i.test(stardustLead)) failures.push('homepage Stardust lead is about the new game, not the browser racer');
+if (!/free account/i.test(stardustLead)) failures.push('homepage Stardust lead does not say a download needs an account');
 const leadIndex = home.search(/home-stardust-lead/i);
 const kingdomsIndex = home.search(/class="[^"]*game-spotlight/i);
 const focusIndex = home.search(/home-focus-spotlight/i);
@@ -201,7 +204,7 @@ if (!home.includes(`href="${SITE_BASE}focus/"`)) failures.push('homepage spotlig
 if (/home-betterfingers-spotlight/i.test(home)) failures.push('homepage still headlines BetterFingers, which is on the backlog');
 if (!/<section\b[^>]*class="[^"]*game-spotlight[^"]*"[\s\S]*href="[^\"]*kingdoms-caravans\//i.test(home)) failures.push('homepage is missing the Kingdoms & Caravans game spotlight/link');
 // Pin the reviewed current-state snapshot; the visible date must match its metadata.
-if (!/<time\b[^>]*datetime="2026-12-09"[^>]*>2026-12-09<\/time>/i.test(home)) failures.push('homepage current-state snapshot must be dated 2026-12-09');
+if (!/<time\b[^>]*datetime="2027-01-01"[^>]*>2027-01-01<\/time>/i.test(home)) failures.push('homepage current-state snapshot must be dated 2027-01-01');
 if (/BRING ME A BUSINESS PROBLEM|Crenshaw Systems/i.test(home)) failures.push('homepage still promotes the hidden business branch');
 
 // The weekly page must read right with JavaScript off: dates, rules and the layout written at build time.
@@ -211,9 +214,8 @@ if (!weeklyLayout) failures.push('weekly page is missing its layout image');
 else if (!fs.existsSync(path.join(PUBLIC, weeklyLayout[1]))) failures.push(`weekly layout ${weeklyLayout[1]} was not written`);
 if (!/<time datetime="\d{4}-\d{2}-\d{2}T[^"]+">[^<]+<\/time>/i.test(weeklyPage)) failures.push('weekly page does not state its dates without JavaScript');
 if (!/Collect every shard/i.test(weeklyPage)) failures.push('weekly page is missing its rules');
-const stardustPage = fs.existsSync(routeFile('/stardust/')) ? fs.readFileSync(routeFile('/stardust/'), 'utf8') : '';
-if (!/class="sd-weekly-banner"[^>]*href="[^"]*stardust\/weekly\/"|href="[^"]*stardust\/weekly\/"[^>]*class="sd-weekly-banner"/i.test(stardustPage)) failures.push('/stardust/ is missing the weekly banner');
-if (!/href="[^"]*stardust\/weekly\/"/i.test(stardustLead)) failures.push('homepage Stardust lead is missing the weekly banner');
+const stardustPage = fs.existsSync(routeFile('/stardust/racer/')) ? fs.readFileSync(routeFile('/stardust/racer/'), 'utf8') : '';
+if (!/class="sd-weekly-banner"[^>]*href="[^"]*stardust\/weekly\/"|href="[^"]*stardust\/weekly\/"[^>]*class="sd-weekly-banner"/i.test(stardustPage)) failures.push('/stardust/racer/ is missing the weekly banner');
 const profilePage = fs.existsSync(routeFile('/u/')) ? fs.readFileSync(routeFile('/u/'), 'utf8') : '';
 if (!/<meta name="robots" content="noindex, follow">/i.test(profilePage)) failures.push('/u/ profile shell must be noindex');
 

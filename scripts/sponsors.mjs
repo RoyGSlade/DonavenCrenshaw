@@ -59,6 +59,25 @@ export function cleanSponsors(raw) {
     return out;
 }
 
+/**
+ * The sponsors to show: the hub's live list (data/hub-snapshot.json, from GitHub's webhook)
+ * plus anyone only in data/sponsors.json. The live row wins; a linked profile is kept.
+ */
+export function mergeSponsors(file, live) {
+    const own = Array.isArray(file && file.sponsors) ? file.sponsors : [];
+    if (!Array.isArray(live)) return { ...(file || {}), sponsors: own };
+    const key = (row) => String(row && row.login).toLowerCase();
+    const known = new Map(own.map((row) => [key(row), row]));
+    const current = new Set(live.map(key));
+    return {
+        ...(file || {}),
+        sponsors: [
+            ...live.map((row) => ({ ...known.get(key(row)), ...row, name: known.get(key(row))?.name || row.login })),
+            ...own.filter((row) => !current.has(key(row)))
+        ]
+    };
+}
+
 /** What the wall component renders: groups with their sponsors, empty groups left out. */
 export function buildSponsorWall(file, { basePath = '/' } = {}) {
     const sponsors = cleanSponsors(file && file.sponsors);
